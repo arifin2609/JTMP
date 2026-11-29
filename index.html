@@ -1219,7 +1219,7 @@
      */
     const PORTAL_CONFIG = {
       // TAMPAL URL WEB APP APPS SCRIPT PORTAL (/exec) DI SINI:
-      portalSheetUrl: 'TAMPAL_URL_WEB_APP_PORTAL_DI_SINI',
+      portalSheetUrl: 'https://script.google.com/macros/s/AKfycbwCzAGPFQYEHUPn04_ugqbxFJ-MF2nlPgeByv1nnbArN3mDd2UeleNpACiCgzLKAe1a/exec',
 
       // Pautan Sistem Pengurusan (fail dalam repositori GitHub Pages yang sama)
       oprUrl: 'opr.html',
@@ -1417,14 +1417,31 @@
         const data = await res.json();
         if (data.status !== 'success') throw new Error(data.message || 'Gagal baca');
 
-        if (Array.isArray(data.announcements) && data.announcements.length > 0) {
-          liveState.announcements = data.announcements;
+        if (Array.isArray(data.announcements) && data.announcements.length > 0) liveState.announcements = data.announcements;
+        if (Array.isArray(data.galleryPhotos) && data.galleryPhotos.length > 0) liveState.galleryPhotos = data.galleryPhotos;
+        if (Array.isArray(data.heroPhotos) && data.heroPhotos.length > 0) liveState.heroPhotos = data.heroPhotos;
+
+        // Segerakkan 4 gambar Carta Organisasi daripada tab Carta_Organisasi
+        if (data.orgCharts && typeof data.orgCharts === 'object') {
+          Object.keys(data.orgCharts).forEach(key => {
+            if (PORTAL_CONFIG.orgCharts[key]) {
+              const inc = data.orgCharts[key];
+              PORTAL_CONFIG.orgCharts[key] = {
+                ...PORTAL_CONFIG.orgCharts[key],
+                title: inc.title || PORTAL_CONFIG.orgCharts[key].title,
+                subtitle: inc.subtitle || PORTAL_CONFIG.orgCharts[key].subtitle,
+                imageUrl: inc.imageUrl || PORTAL_CONFIG.orgCharts[key].imageUrl,
+                updatedText: inc.updatedText || PORTAL_CONFIG.orgCharts[key].updatedText
+              };
+            }
+          });
+          renderOrgChartStage(activeOrgTab);
         }
-        if (Array.isArray(data.galleryPhotos) && data.galleryPhotos.length > 0) {
-          liveState.galleryPhotos = data.galleryPhotos;
-        }
-        if (Array.isArray(data.heroPhotos) && data.heroPhotos.length > 0) {
-          liveState.heroPhotos = data.heroPhotos;
+
+        // Segerakkan senarai AJK Jabatan daripada tab AJK_Jabatan
+        if (Array.isArray(data.departmentCommittees) && data.departmentCommittees.length > 0) {
+          PORTAL_CONFIG.departmentCommittees = data.departmentCommittees;
+          renderDepartmentAJK();
         }
 
         renderAnnouncements();
