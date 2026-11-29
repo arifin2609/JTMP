@@ -230,18 +230,32 @@
             Laman Utama
           </button>
 
-          <!-- Dropdown: Program & Kurikulum -->
+          <!-- Dropdown: Organisasi, Program & Kurikulum -->
           <div class="relative group">
             <button data-nav-group="program" class="nav-link inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/80 transition">
-              <span>Program</span>
+              <span>Organisasi &amp; Program</span>
               <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
             </button>
-            <div class="absolute left-0 top-full pt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+            <div class="absolute left-0 top-full pt-2 w-72 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
               <div class="glass-panel rounded-xl p-1.5 shadow-2xl border border-slate-700/80 space-y-0.5">
-                <button onclick="navigateTo('profil')" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-medium text-slate-200 hover:bg-cyan-500/15 hover:text-cyan-300 transition flex items-center justify-between">
-                  <span>Profil Program</span>
-                  <span class="text-[10px] text-slate-500">Visi &amp; PEO</span>
+                <button onclick="openProgramTab('jabatan')" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold text-cyan-300 hover:bg-cyan-500/15 transition flex items-center justify-between">
+                  <span>Carta Organisasi &amp; AJK Jabatan</span>
+                  <span class="text-[10px] text-slate-400">JTMP</span>
                 </button>
+                <div class="border-t border-slate-800 my-1"></div>
+                <button onclick="openProgramTab('pemesinan')" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-slate-200 hover:bg-cyan-500/15 hover:text-cyan-300 transition flex items-center justify-between">
+                  <span>Teknologi Pemesinan Industri</span>
+                  <span class="text-[10px] text-cyan-400">Carta</span>
+                </button>
+                <button onclick="openProgramTab('kimpalan')" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-slate-200 hover:bg-amber-500/15 hover:text-amber-300 transition flex items-center justify-between">
+                  <span>Teknologi Kimpalan</span>
+                  <span class="text-[10px] text-amber-400">Carta</span>
+                </button>
+                <button onclick="openProgramTab('automotif')" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-slate-200 hover:bg-rose-500/15 hover:text-rose-300 transition flex items-center justify-between">
+                  <span>Teknologi Automotif</span>
+                  <span class="text-[10px] text-rose-400">Carta</span>
+                </button>
+                <div class="border-t border-slate-800 my-1"></div>
                 <button onclick="navigateTo('kurikulum')" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-medium text-slate-200 hover:bg-cyan-500/15 hover:text-cyan-300 transition flex items-center justify-between">
                   <span>Kurikulum Akademik</span>
                   <span class="text-[10px] text-slate-500">CLO &amp; Drive</span>
@@ -325,7 +339,12 @@
     <!-- Menu Drawer Telefon / Tablet -->
     <div id="mobile-menu" class="hidden xl:hidden bg-steel-900 border-t border-slate-800 px-4 py-4 space-y-1.5 max-h-[80vh] overflow-y-auto">
       <button onclick="navigateTo('home')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800">Laman Utama</button>
-      <button onclick="navigateTo('profil')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800">Profil Program</button>
+      <button onclick="openProgramTab('jabatan')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-cyan-300 hover:bg-slate-800">Carta Organisasi &amp; AJK Jabatan</button>
+      <div class="pl-4 space-y-1">
+        <button onclick="openProgramTab('pemesinan')" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800">↳ Carta Pemesinan Industri</button>
+        <button onclick="openProgramTab('kimpalan')" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800">↳ Carta Teknologi Kimpalan</button>
+        <button onclick="openProgramTab('automotif')" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800">↳ Carta Teknologi Automotif</button>
+      </div>
       <button onclick="navigateTo('kurikulum')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800">Kurikulum Akademik</button>
       <button onclick="navigateTo('digital')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800">Pembelajaran Digital</button>
       <button onclick="navigateTo('bengkel')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800">Teknologi Bengkel</button>
@@ -352,17 +371,10 @@
 
       <!-- HERO INDUSTRI BERANIMASI + SLAID GAMBAR SEBENAR BENGKEL -->
       <div class="relative overflow-hidden bg-steel-950 blueprint-grid border-b border-slate-800/80">
-
-        <!-- Lapisan Slaid Gambar Sebenar Bengkel (Kesan Ken Burns Sinematik) -->
         <div id="hero-bg-slideshow" class="absolute inset-0 z-0 pointer-events-none overflow-hidden"></div>
-        <!-- Lapisan Gradient Gelap supaya teks kekal tajam di atas gambar -->
         <div class="absolute inset-0 z-[1] bg-gradient-to-r from-steel-950/95 via-steel-950/80 to-steel-950/65 pointer-events-none"></div>
         <div class="absolute inset-0 z-[1] bg-gradient-to-t from-steel-950 via-transparent to-steel-950/60 pointer-events-none"></div>
-
-        <!-- Kanvas Partikel Interaktif -->
         <canvas id="hero-canvas" class="absolute inset-0 z-[2] w-full h-full pointer-events-none opacity-65"></canvas>
-
-        <!-- Kesan Cahaya Ambien -->
         <div class="absolute -top-24 -left-24 w-96 h-96 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none z-[2]"></div>
         <div class="absolute -bottom-24 right-0 w-96 h-96 bg-orange-500/15 rounded-full blur-3xl pointer-events-none z-[2]"></div>
 
@@ -388,8 +400,8 @@
 
               <!-- Butang Tindakan -->
               <div class="flex flex-wrap items-center gap-3 pt-2">
-                <button onclick="scrollToPrograms()" class="px-5 py-3 rounded-xl text-sm font-bold text-slate-950 bg-gradient-to-r from-cyan-400 to-sky-400 hover:from-cyan-300 hover:to-sky-300 shadow-lg shadow-cyan-500/25 transition">
-                  Teroka 3 Bidang Program
+                <button onclick="openProgramTab('jabatan')" class="px-5 py-3 rounded-xl text-sm font-bold text-slate-950 bg-gradient-to-r from-cyan-400 to-sky-400 hover:from-cyan-300 hover:to-sky-300 shadow-lg shadow-cyan-500/25 transition">
+                  Carta Organisasi &amp; AJK JTMP
                 </button>
                 <button onclick="navigateTo('opr')" class="px-5 py-3 rounded-xl text-sm font-bold text-white bg-indigo-600/90 hover:bg-indigo-500 border border-indigo-400/40 shadow-lg shadow-indigo-600/20 transition">
                   Sistem Auto OPR &rarr;
@@ -410,7 +422,6 @@
                   <span>Wilayah Persekutuan Labuan</span>
                 </div>
 
-                <!-- Kapsyen & Kawalan Slaid Gambar Bengkel (muncul bila ada gambar) -->
                 <div id="hero-slide-controls" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-steel-900/85 border border-slate-700/80">
                   <button onclick="stepHeroSlide(-1)" class="px-1.5 text-slate-300 hover:text-cyan-300 font-bold" title="Gambar Sebelum">&lsaquo;</button>
                   <span id="hero-slide-caption" class="text-[11px] font-semibold text-cyan-300 max-w-[180px] truncate">Bengkel JTMP</span>
@@ -425,14 +436,13 @@
               <div id="hero-interactive-card" class="relative glass-panel rounded-3xl p-5 sm:p-6 border border-cyan-500/25 shadow-2xl overflow-hidden scan-shimmer">
                 <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-3.5">
                   <span class="text-cyan-400">JTMP // PRECISION MATRIX</span>
-                  <!-- Suis Paparan: Animasi Gear vs Foto Bengkel -->
                   <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-lg border border-slate-800">
                     <button id="hero-mode-photo-btn" onclick="setHeroCardMode('photo')" class="px-2 py-0.5 rounded text-[10px] font-bold text-slate-400 hover:text-white transition">Foto</button>
                     <button id="hero-mode-anim-btn" onclick="setHeroCardMode('anim')" class="px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-500/20 text-cyan-300 transition">Animasi</button>
                   </div>
                 </div>
 
-                <!-- Paparan A: Grafik Vektor Gear Mekanikal Saling Berkait -->
+                <!-- Paparan A: Grafik Vektor Gear Mekanikal -->
                 <div id="hero-card-anim-view" class="relative h-64 sm:h-72 flex items-center justify-center bg-steel-950/75 rounded-2xl border border-slate-800 overflow-hidden blueprint-grid-fine">
                   <svg viewBox="0 0 360 240" class="w-full h-full max-w-[360px]">
                     <defs>
@@ -445,11 +455,8 @@
                         <stop offset="100%" stop-color="#f97316" stop-opacity="0" />
                       </radialGradient>
                     </defs>
-
                     <circle cx="130" cy="125" r="85" fill="url(#glowCyan)" />
                     <circle cx="242" cy="95" r="65" fill="url(#glowAmber)" />
-
-                    <!-- Gear 1: Pemesinan Industri -->
                     <g transform="translate(128, 125)">
                       <g class="gear-cw">
                         <circle r="54" fill="none" stroke="#06b6d4" stroke-width="10" stroke-dasharray="13 8.2" opacity="0.9" />
@@ -460,8 +467,6 @@
                         <circle r="10" fill="#06b6d4" />
                       </g>
                     </g>
-
-                    <!-- Gear 2: Kimpalan -->
                     <g transform="translate(216, 86)">
                       <g class="gear-ccw">
                         <circle r="35" fill="none" stroke="#f97316" stroke-width="8" stroke-dasharray="10 7.2" opacity="0.95" />
@@ -475,8 +480,6 @@
                       <circle cx="-6" cy="-10" r="2" fill="#fb923c" class="spark-2" />
                       <circle cx="10" cy="4" r="1.8" fill="#fef08a" class="spark-3" />
                     </g>
-
-                    <!-- Gear 3: Automotif -->
                     <g transform="translate(232, 166)">
                       <g class="gear-cw">
                         <circle r="30" fill="none" stroke="#f43f5e" stroke-width="7.5" stroke-dasharray="9 6.7" />
@@ -484,14 +487,13 @@
                         <circle r="7" fill="#f43f5e" />
                       </g>
                     </g>
-
                     <text x="16" y="26" fill="#64748b" font-size="9" font-family="monospace">CAD/CAM // G01 X128.0 Y125.0</text>
                     <text x="16" y="226" fill="#38bdf8" font-size="9" font-family="monospace">CNC • WELDING • AUTOMOTIVE</text>
                     <text x="275" y="226" fill="#f59e0b" font-size="9" font-family="monospace">ISO-9001</text>
                   </svg>
                 </div>
 
-                <!-- Paparan B: Foto Sebenar Bengkel Terkini -->
+                <!-- Paparan B: Foto Sebenar Bengkel -->
                 <div id="hero-card-photo-view" class="hidden relative h-64 sm:h-72 bg-steel-950 rounded-2xl border border-slate-800 overflow-hidden group cursor-pointer" onclick="openHeroPhotoLightbox()">
                   <img id="hero-card-photo-img" src="" alt="Bengkel JTMP" class="w-full h-full object-cover transition duration-700 group-hover:scale-105" />
                   <div class="absolute inset-0 bg-gradient-to-t from-steel-950/90 via-transparent to-transparent"></div>
@@ -504,7 +506,7 @@
                   </div>
                 </div>
 
-                <!-- Mini Statistik Interaktif -->
+                <!-- Mini Statistik -->
                 <div class="grid grid-cols-3 gap-2.5 mt-4 text-center">
                   <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5">
                     <p class="font-display text-2xl font-bold text-cyan-400 counter-num" data-target="3">0</p>
@@ -525,7 +527,7 @@
         </div>
       </div>
 
-      <!-- 3 PROGRAM UTAMA JTMP (ANIMASI INTERAKTIF KHUSUS BIDANG) -->
+      <!-- 3 PROGRAM UTAMA JTMP -->
       <div id="section-programs" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
@@ -533,12 +535,11 @@
             <h3 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">3 Program Utama Di Bawah JTMP</h3>
           </div>
           <p class="text-xs sm:text-sm text-slate-400 max-w-md">
-            Halakan tetikus atau klik mana-mana kad program untuk melihat perincian teknologi bengkel, silibus, dan bahan rujukan.
+            Klik <strong>Carta Organisasi</strong> pada mana-mana program untuk melihat gambar carta organisasi yang terus dipaparkan pada tab program tersebut.
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
           <!-- PROGRAM 1: TEKNOLOGI PEMESINAN INDUSTRI -->
           <div class="glass-panel glass-panel-hover rounded-3xl overflow-hidden border border-cyan-500/20 hover:border-cyan-400/60 hover:shadow-2xl hover:shadow-cyan-500/10 flex flex-col">
             <div class="h-1.5 bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500"></div>
@@ -574,11 +575,11 @@
               </div>
 
               <div class="mt-5 pt-4 border-t border-slate-800 flex gap-2">
-                <button onclick="openWorkshopCategory('pemesinan')" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 transition">
-                  Lihat Bengkel &amp; Mesin
+                <button onclick="openProgramTab('pemesinan')" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 transition">
+                  Carta Organisasi
                 </button>
-                <button onclick="navigateTo('kurikulum')" class="py-2.5 px-3 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
-                  Dokumen
+                <button onclick="openWorkshopCategory('pemesinan')" class="py-2.5 px-3 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+                  Bengkel
                 </button>
               </div>
             </div>
@@ -618,11 +619,11 @@
               </div>
 
               <div class="mt-5 pt-4 border-t border-slate-800 flex gap-2">
-                <button onclick="openWorkshopCategory('kimpalan')" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition">
-                  Lihat Bengkel &amp; Mesin
+                <button onclick="openProgramTab('kimpalan')" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition">
+                  Carta Organisasi
                 </button>
-                <button onclick="navigateTo('kurikulum')" class="py-2.5 px-3 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
-                  Dokumen
+                <button onclick="openWorkshopCategory('kimpalan')" class="py-2.5 px-3 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+                  Bengkel
                 </button>
               </div>
             </div>
@@ -669,24 +670,21 @@
               </div>
 
               <div class="mt-5 pt-4 border-t border-slate-800 flex gap-2">
-                <button onclick="openWorkshopCategory('automotif')" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition">
-                  Lihat Bengkel &amp; Mesin
+                <button onclick="openProgramTab('automotif')" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition">
+                  Carta Organisasi
                 </button>
-                <button onclick="navigateTo('kurikulum')" class="py-2.5 px-3 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
-                  Dokumen
+                <button onclick="openWorkshopCategory('automotif')" class="py-2.5 px-3 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+                  Bengkel
                 </button>
               </div>
             </div>
           </div>
-
         </div>
       </div>
 
-      <!-- PERUTUSAN KETUA JABATAN & BERITA/PENGUMUMAN (LANGSUNG DARI GOOGLE SHEETS) -->
+      <!-- PERUTUSAN KETUA JABATAN & BERITA/PENGUMUMAN -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-          <!-- Perutusan Ketua Jabatan -->
           <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 border border-slate-800 relative overflow-hidden">
             <div class="absolute top-0 right-0 w-44 h-44 bg-cyan-500/10 rounded-bl-full pointer-events-none"></div>
             <p class="text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">Perutusan Rasmi</p>
@@ -706,7 +704,6 @@
             </div>
           </div>
 
-          <!-- Pengumuman & Berita Terkini (Google Sheets Live Sync) -->
           <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-7 border border-slate-800 flex flex-col">
             <div class="flex items-start justify-between gap-2 mb-4">
               <div>
@@ -726,7 +723,6 @@
             </div>
             <div id="home-announcements" class="space-y-3 flex-1 max-h-[340px] overflow-y-auto pr-1"></div>
           </div>
-
         </div>
       </div>
 
@@ -738,7 +734,7 @@
               <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 mb-2">SISTEM PENGURUSAN DALAMAN JTMP</span>
               <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Akses Pantas Dashboard Operasi Jabatan</h3>
               <p class="text-sm text-slate-300 mt-1">
-                Semua rekod OPR dan inventori Kad Petak disegerakkan secara langsung ke Google Sheets jabatan. Klik untuk membuka di dalam tab portal atau paparan skrin penuh.
+                Semua rekod OPR dan inventori Kad Petak disegerakkan secara langsung ke Google Sheets jabatan. Dilindungi kawalan akses Whitelist Firebase.
               </p>
             </div>
             <div class="flex flex-wrap gap-3 shrink-0">
@@ -752,78 +748,108 @@
           </div>
         </div>
       </div>
-
     </section>
 
     <!-- ======================================================= -->
-    <!-- 2. PROFIL PROGRAM                                       -->
+    <!-- 2. ORGANISASI, CARTA PROGRAM & AJK JABATAN              -->
     <!-- ======================================================= -->
     <section id="view-profil" class="portal-view hidden animate-fade-up">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-        <div class="border-b border-slate-800 pb-6">
-          <p class="text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">Identiti &amp; Hala Tuju</p>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Profil Jabatan &amp; Program JTMP</h2>
-          <p class="text-sm text-slate-400 mt-1">Visi, misi, objektif pendidikan program (PEO), hasil pembelajaran (PLO), struktur pengajian, dan tenaga pengajar.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="glass-panel rounded-2xl p-6 border-t-2 border-t-cyan-400">
-            <h3 class="font-display text-xl font-bold text-cyan-300 mb-2">Visi Jabatan</h3>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              Menjadi pusat kecemerlangan pendidikan TVET dalam bidang teknologi mekanikal dan pembuatan yang melahirkan graduan berkemahiran tinggi, berdaya saing, dan menepati piawaian industri global.
-            </p>
-          </div>
-          <div class="glass-panel rounded-2xl p-6 border-t-2 border-t-amber-400">
-            <h3 class="font-display text-xl font-bold text-amber-300 mb-2">Misi Jabatan</h3>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              Melaksanakan latihan teknikal dan vokasional berkualiti menerusi kurikulum terkini, kemudahan bengkel berteknologi tinggi, kolaborasi strategik industri, serta penerapan budaya kerja selamat dan profesional.
-            </p>
-          </div>
-          <div class="glass-panel rounded-2xl p-6 border-t-2 border-t-emerald-400">
-            <h3 class="font-display text-xl font-bold text-emerald-300 mb-2">Objektif Strategik</h3>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              Mencapai kebolehpasaran graduan melebihi 95%, memperkukuh pengiktirafan profesional (MBOT &amp; JPK), serta membudayakan inovasi dan pendigitalan dalam pengurusan bengkel.
-            </p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div class="glass-panel rounded-2xl p-6 space-y-4">
-            <h3 class="font-display text-2xl font-bold text-white">Objektif Pendidikan Program (PEO)</h3>
-            <div class="space-y-3 text-xs sm:text-sm text-slate-300">
-              <div class="p-3.5 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-cyan-400">PEO 1:</strong> Berpengetahuan dan berkemahiran teknikal dalam bidang mekanikal &amp; pembuatan untuk memenuhi keperluan industri.</div>
-              <div class="p-3.5 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-cyan-400">PEO 2:</strong> Berkomunikasi secara berkesan, mempunyai ciri kepimpinan, dan mampu bekerja secara berpasukan dalam organisasi.</div>
-              <div class="p-3.5 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-cyan-400">PEO 3:</strong> Menyelesaikan masalah kejuruteraan secara kreatif, inovatif, beretika, dan mematuhi piawaian keselamatan industri.</div>
-              <div class="p-3.5 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-cyan-400">PEO 4:</strong> Mengamalkan pembelajaran sepanjang hayat serta mempunyai kemahiran keusahawanan teknikal.</div>
-            </div>
-          </div>
-
-          <div class="glass-panel rounded-2xl p-6 space-y-4">
-            <h3 class="font-display text-2xl font-bold text-white">Hasil Pembelajaran Program (PLO)</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-300">
-              <div class="p-3 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-amber-400">PLO 1:</strong> Pengetahuan Kejuruteraan</div>
-              <div class="p-3 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-amber-400">PLO 2:</strong> Kemahiran Kognitif &amp; Analisis</div>
-              <div class="p-3 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-amber-400">PLO 3:</strong> Kemahiran Praktikal Bengkel</div>
-              <div class="p-3 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-amber-400">PLO 4:</strong> Kemahiran Interpersonal</div>
-              <div class="p-3 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-amber-400">PLO 5:</strong> Kemahiran Komunikasi</div>
-              <div class="p-3 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-amber-400">PLO 6:</strong> Kemahiran Digital (CAD/CAM)</div>
-              <div class="p-3 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-amber-400">PLO 7:</strong> Kepimpinan &amp; Tanggungjawab</div>
-              <div class="p-3 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-amber-400">PLO 8:</strong> Etika &amp; Profesionalisme</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border border-cyan-500/20">
+        <!-- Tajuk & Bar Tab Carta Organisasi -->
+        <div class="border-b border-slate-800 pb-6 space-y-5">
           <div>
-            <h3 class="font-display text-2xl font-bold text-white">Carta Organisasi &amp; Direktori Tenaga Pengajar</h3>
-            <p class="text-sm text-slate-400 mt-1 max-w-2xl">
-              Senarai lengkap pensyarah Teknologi Pemesinan Industri, Teknologi Kimpalan, dan Teknologi Automotif serta struktur pengajian SVM &amp; DVM dikemas kini terus melalui folder Google Drive jabatan.
-            </p>
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">Struktur Pengurusan &amp; Tadbir Urus</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Carta Organisasi, AJK Jabatan &amp; Profil Program</h2>
+            <p class="text-sm text-slate-400 mt-1">Pilih tab di bawah untuk memaparkan terus gambar carta organisasi Jabatan atau setiap program (klik gambar untuk zum penuh).</p>
           </div>
-          <a id="drive-btn-profil" href="#" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-bold text-slate-950 bg-cyan-400 hover:bg-cyan-300 transition">
-            <span>Buka Folder Profil &amp; Pensyarah (Drive)</span>
-            <span>&#8599;</span>
-          </a>
+
+          <!-- 4 Tab Interaktif: Jabatan + 3 Program -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="switchOrgTab('jabatan')" data-org-tab="jabatan" class="org-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+              Organisasi &amp; AJK Jabatan (JTMP)
+            </button>
+            <button onclick="switchOrgTab('pemesinan')" data-org-tab="pemesinan" class="org-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+              Teknologi Pemesinan Industri
+            </button>
+            <button onclick="switchOrgTab('kimpalan')" data-org-tab="kimpalan" class="org-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+              Teknologi Kimpalan
+            </button>
+            <button onclick="switchOrgTab('automotif')" data-org-tab="automotif" class="org-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+              Teknologi Automotif
+            </button>
+          </div>
+        </div>
+
+        <!-- PAPARAN TERUS GAMBAR CARTA ORGANISASI (TERPAMPANG TERUS DI PAGE) -->
+        <div id="org-chart-stage" class="space-y-8"></div>
+
+        <!-- BAHAGIAN AJK JABATAN (MUNCUL KHAS DI TAB JABATAN) -->
+        <div id="department-ajk-section" class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Direktori Jawatankuasa Rasmi</p>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-0.5">Pautan Ahli Jawatankuasa (AJK) Jabatan JTMP</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Akses pantas fail kerja, senarai tugas, dan pelaporan bagi setiap jawatankuasa di bawah jabatan.</p>
+            </div>
+            <input type="text" id="ajk-search-input" oninput="renderDepartmentAJK()" placeholder="Cari AJK atau penyelaras..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-steel-950 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+          </div>
+
+          <div id="department-ajk-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+        <!-- VISI, MISI, PEO & PLO -->
+        <div class="pt-6 border-t border-slate-800 space-y-6">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">Hala Tuju Akademik</p>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-0.5">Visi, Misi, PEO &amp; PLO Jabatan</h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-panel rounded-2xl p-6 border-t-2 border-t-cyan-400">
+              <h4 class="font-display text-xl font-bold text-cyan-300 mb-2">Visi Jabatan</h4>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Menjadi pusat kecemerlangan pendidikan TVET dalam bidang teknologi mekanikal dan pembuatan yang melahirkan graduan berkemahiran tinggi, berdaya saing, dan menepati piawaian industri global.
+              </p>
+            </div>
+            <div class="glass-panel rounded-2xl p-6 border-t-2 border-t-amber-400">
+              <h4 class="font-display text-xl font-bold text-amber-300 mb-2">Misi Jabatan</h4>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Melaksanakan latihan teknikal dan vokasional berkualiti menerusi kurikulum terkini, kemudahan bengkel berteknologi tinggi, kolaborasi strategik industri, serta penerapan budaya kerja selamat dan profesional.
+              </p>
+            </div>
+            <div class="glass-panel rounded-2xl p-6 border-t-2 border-t-emerald-400">
+              <h4 class="font-display text-xl font-bold text-emerald-300 mb-2">Objektif Strategik</h4>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Mencapai kebolehpasaran graduan melebihi 95%, memperkukuh pengiktirafan profesional (MBOT &amp; JPK), serta membudayakan inovasi dan pendigitalan dalam pengurusan bengkel.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="glass-panel rounded-2xl p-6 space-y-4">
+              <h4 class="font-display text-2xl font-bold text-white">Objektif Pendidikan Program (PEO)</h4>
+              <div class="space-y-3 text-xs sm:text-sm text-slate-300">
+                <div class="p-3.5 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-cyan-400">PEO 1:</strong> Berpengetahuan dan berkemahiran teknikal dalam bidang mekanikal &amp; pembuatan untuk memenuhi keperluan industri.</div>
+                <div class="p-3.5 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-cyan-400">PEO 2:</strong> Berkomunikasi secara berkesan, mempunyai ciri kepimpinan, dan mampu bekerja secara berpasukan dalam organisasi.</div>
+                <div class="p-3.5 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-cyan-400">PEO 3:</strong> Menyelesaikan masalah kejuruteraan secara kreatif, inovatif, beretika, dan mematuhi piawaian keselamatan industri.</div>
+                <div class="p-3.5 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-cyan-400">PEO 4:</strong> Mengamalkan pembelajaran sepanjang hayat serta mempunyai kemahiran keusahawanan teknikal.</div>
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 space-y-4">
+              <h4 class="font-display text-2xl font-bold text-white">Hasil Pembelajaran Program (PLO)</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-300">
+                <div class="p-3 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-amber-400">PLO 1:</strong> Pengetahuan Kejuruteraan</div>
+                <div class="p-3 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-amber-400">PLO 2:</strong> Kemahiran Kognitif &amp; Analisis</div>
+                <div class="p-3 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-amber-400">PLO 3:</strong> Kemahiran Praktikal Bengkel</div>
+                <div class="p-3 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-amber-400">PLO 4:</strong> Kemahiran Interpersonal</div>
+                <div class="p-3 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-amber-400">PLO 5:</strong> Kemahiran Komunikasi</div>
+                <div class="p-3 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-amber-400">PLO 6:</strong> Kemahiran Digital (CAD/CAM)</div>
+                <div class="p-3 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-amber-400">PLO 7:</strong> Kepimpinan &amp; Tanggungjawab</div>
+                <div class="p-3 rounded-xl bg-steel-950/70 border border-slate-800"><strong class="text-amber-400">PLO 8:</strong> Etika &amp; Profesionalisme</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1034,7 +1060,7 @@
     </section>
 
     <!-- ======================================================= -->
-    <!-- 8. GALERI FOTO BENGKEL & BERITA (GOOGLE SHEETS + DRIVE) -->
+    <!-- 8. GALERI FOTO BENGKEL & BERITA                         -->
     <!-- ======================================================= -->
     <section id="view-galeri" class="portal-view hidden animate-fade-up">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
@@ -1054,7 +1080,6 @@
           </div>
         </div>
 
-        <!-- Penapis Kategori Galeri -->
         <div class="flex flex-wrap gap-2">
           <button onclick="filterGallery('ALL')" data-gal-cat="ALL" class="gal-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-400 text-slate-950 transition">Semua</button>
           <button onclick="filterGallery('Pemesinan Industri')" data-gal-cat="Pemesinan Industri" class="gal-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Pemesinan Industri</button>
@@ -1063,10 +1088,8 @@
           <button onclick="filterGallery('Umum')" data-gal-cat="Umum" class="gal-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Umum &amp; Aktiviti</button>
         </div>
 
-        <!-- Grid Kad Gambar Galeri -->
         <div id="gallery-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
-        <!-- Paparan Langsung Folder Album Google Drive (Grid Gambar Automatik) -->
         <div id="gallery-drive-embed-wrap" class="hidden glass-panel rounded-3xl overflow-hidden border border-slate-800">
           <div class="px-6 py-4 bg-steel-900 border-b border-slate-800 flex items-center justify-between">
             <div>
@@ -1163,21 +1186,25 @@
   </main>
 
   <!-- ========================================================= -->
-  <!-- MODAL LIGHTBOX GAMBAR PENUH & PERINCIAN                   -->
+  <!-- MODAL LIGHTBOX GAMBAR PENUH (SOKONG ZUM CARTA ORGANISASI) -->
   <!-- ========================================================= -->
-  <div id="detail-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-y-auto" onclick="if(event.target === this) closeDetailModal()">
-    <div class="glass-panel rounded-3xl max-w-3xl w-full overflow-hidden border border-cyan-500/30 shadow-2xl my-auto">
-      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between gap-4">
+  <div id="detail-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/90 backdrop-blur-md p-3 sm:p-5 overflow-y-auto" onclick="if(event.target === this) closeDetailModal()">
+    <div class="glass-panel rounded-3xl max-w-5xl w-full overflow-hidden border border-cyan-500/30 shadow-2xl my-auto">
+      <div class="px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
         <div class="min-w-0">
           <span id="modal-tag" class="text-[10px] font-bold uppercase tracking-widest text-cyan-400">JTMP</span>
           <h3 id="modal-title" class="font-display text-xl font-bold text-white truncate">Tajuk</h3>
         </div>
-        <button onclick="closeDetailModal()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Tutup ✕</button>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="modal-zoom-btn" onclick="toggleModalZoom()" class="hidden px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">Zum 150%</button>
+          <a id="modal-open-raw" href="#" target="_blank" rel="noopener" class="hidden px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700 transition">Buka Asal &#8599;</a>
+          <button onclick="closeDetailModal()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Tutup ✕</button>
+        </div>
       </div>
-      <div id="modal-image-wrap" class="hidden bg-black flex items-center justify-center max-h-[62vh] overflow-hidden">
-        <img id="modal-image" src="" alt="Paparan Penuh" class="max-h-[62vh] w-auto object-contain" />
+      <div id="modal-image-wrap" class="hidden bg-steel-950 max-h-[75vh] overflow-auto flex items-center justify-center p-2">
+        <img id="modal-image" src="" alt="Paparan Penuh" class="max-h-[72vh] w-auto object-contain transition-all duration-300 cursor-zoom-in" onclick="toggleModalZoom()" />
       </div>
-      <div class="p-6 space-y-3">
+      <div class="p-5 sm:p-6 space-y-2">
         <p id="modal-date" class="hidden text-xs font-semibold text-amber-400"></p>
         <div id="modal-body" class="text-sm text-slate-300 leading-relaxed"></div>
       </div>
@@ -1194,43 +1221,165 @@
         <p class="text-[11px] text-slate-500 mt-0.5">Teknologi Pemesinan Industri • Teknologi Kimpalan • Teknologi Automotif</p>
       </div>
       <div class="flex items-center gap-3">
+        <button onclick="openProgramTab('jabatan')" class="hover:text-cyan-400 transition">Carta Organisasi</button>
+        <span class="text-slate-700">•</span>
         <button onclick="navigateTo('opr')" class="hover:text-cyan-400 transition">Sistem Auto OPR</button>
         <span class="text-slate-700">•</span>
         <button onclick="navigateTo('kadPetak')" class="hover:text-emerald-400 transition">Kad Petak</button>
-        <span class="text-slate-700">•</span>
-        <button onclick="navigateTo('hubungi')" class="hover:text-white transition">Hubungi Kami</button>
       </div>
     </div>
   </footer>
 
   <!-- ========================================================= -->
-  <!-- KONFIGURASI PUSAT & ENJIN GOOGLE SHEETS PORTAL            -->
+  <!-- KONFIGURASI PUSAT PORTAL JTMP                             -->
   <!-- ========================================================= -->
   <script>
     /**
      * =========================================================================
-     * KONFIGURASI UTAMA PORTAL JTMP — UBAH PAUTAN ANDA DI SINI SAHAJA
-     * 1. PORTAL_SHEET_URL: Tampal URL Web App (/exec) daripada Google Sheet
-     *    "CMS Portal JTMP" untuk mengemas kini Berita, Galeri & Gambar Hero
-     *    terus dari Google Sheets TANPA menyunting kod HTML lagi.
-     * 2. Jika anda juga mahu letak gambar terus di repositori GitHub (contohnya
-     *    di dalam folder images/), isi pada heroPhotos / galleryPhotos di bawah.
+     * KONFIGURASI UTAMA PORTAL JTMP — UBAH GAMBAR & PAUTAN DI SINI SAHAJA
+     *
+     * CARA MASUKKAN GAMBAR CARTA ORGANISASI (TERUS TERPAMPANG DI PAGE/TAB):
+     *   Cara 1 (Paling Laju & Disyorkan):
+     *     Muat naik gambar ke repositori GitHub anda (contohnya dalam folder images/)
+     *     dan isi nama fail seperti 'images/carta-jabatan.jpg' di bawah.
+     *   Cara 2 (Guna pautan fail gambar Google Drive):
+     *     Set gambar di Drive kepada "Anyone with the link -> Viewer", salin link,
+     *     dan tampal terus di bawah — sistem akan memaparkannya terus sebagai gambar
+     *     TANPA perlu pengguna menekan link Google Drive.
      * =========================================================================
      */
     const PORTAL_CONFIG = {
       // TAMPAL URL WEB APP APPS SCRIPT PORTAL (/exec) DI SINI:
       portalSheetUrl: 'https://script.google.com/macros/s/AKfycbwCzAGPFQYEHUPn04_ugqbxFJ-MF2nlPgeByv1nnbArN3mDd2UeleNpACiCgzLKAe1a/exec',
 
-      // Pautan Sistem Pengurusan (fail dalam repositori GitHub Pages yang sama)
+      // Pautan Sistem Pengurusan (dalam repositori GitHub Pages yang sama)
       oprUrl: 'opr.html',
       kadPetakUrl: 'kad-petak.html',
 
       // Maklumat Ketua Jabatan
       hodName: 'Ts. Arifin Bin Abdul Rauf',
-      hodPhotoUrl: '', // Contoh: 'images/kj.jpg' atau pautan Google Drive gambar anda
+      hodPhotoUrl: '', // Contoh: 'images/kj.jpg'
       hodMessage: 'Assalamualaikum warahmatullahi wabarakatuh dan salam sejahtera. Selamat datang ke Portal Rasmi Jabatan Teknologi Mekanikal dan Pembuatan (JTMP), Kolej Vokasional Labuan. Portal ini dibangunkan sebagai hab digital bersepadu untuk memperkasa pengurusan kurikulum, inovasi bengkel, dan penyampaian TVET merangkumi Teknologi Pemesinan Industri, Teknologi Kimpalan, serta Teknologi Automotif.',
 
-      // Pautan Folder Google Drive (Tampal pautan penuh folder Drive atau Folder ID)
+      // =====================================================================
+      // 1. GAMBAR CARTA ORGANISASI (TERUS TERPAMPANG DI SETIAP TAB)
+      //    Gantikan nilai '' dengan 'images/nama-fail.jpg' atau pautan imej Drive
+      // =====================================================================
+      orgCharts: {
+        jabatan: {
+          title: 'Carta Organisasi Jabatan Teknologi Mekanikal dan Pembuatan (JTMP)',
+          subtitle: 'Struktur pengurusan induk Jabatan Teknologi Mekanikal dan Pembuatan, Kolej Vokasional Labuan',
+          accent: 'cyan',
+          imageUrl: '', // Contoh: 'images/carta-jabatan.jpg'
+          updatedText: 'Sesi 2026 / 2027'
+        },
+        pemesinan: {
+          title: 'Carta Organisasi Program Teknologi Pemesinan Industri',
+          subtitle: 'Barisan Ketua Program, Penyelaras Bengkel CNC/CAD-CAM dan Tenaga Pengajar Pemesinan Industri',
+          accent: 'cyan',
+          imageUrl: '', // Contoh: 'images/carta-pemesinan.jpg'
+          updatedText: 'Sesi 2026 / 2027',
+          workshopKey: 'pemesinan'
+        },
+        kimpalan: {
+          title: 'Carta Organisasi Program Teknologi Kimpalan',
+          subtitle: 'Barisan Ketua Program, Penyelaras Bengkel Fabrikasi/Kimpalan dan Tenaga Pengajar Kimpalan',
+          accent: 'amber',
+          imageUrl: '', // Contoh: 'images/carta-kimpalan.jpg'
+          updatedText: 'Sesi 2026 / 2027',
+          workshopKey: 'kimpalan'
+        },
+        automotif: {
+          title: 'Carta Organisasi Program Teknologi Automotif',
+          subtitle: 'Barisan Ketua Program, Penyelaras Bengkel Enjin/Diagnostik dan Tenaga Pengajar Automotif',
+          accent: 'rose',
+          imageUrl: '', // Contoh: 'images/carta-automotif.jpg'
+          updatedText: 'Sesi 2026 / 2027',
+          workshopKey: 'automotif'
+        }
+      },
+
+      // =====================================================================
+      // 2. PAUTAN SETIAP AHLI JAWATANKUASA (AJK) BAGI JABATAN
+      //    Ubah nama AJK, penyelaras, keterangan & pautan (link) mengikut jabatan anda.
+      //    Anda boleh tambah atau padam mana-mana blok { ... } di bawah.
+      // =====================================================================
+      departmentCommittees: [
+        {
+          code: 'AJK 01',
+          color: 'cyan',
+          name: 'Jawatankuasa Kurikulum & Peperiksaan Jabatan',
+          lead: 'Ketua / Penyelaras Kurikulum JTMP',
+          scope: 'Pengurusan Course Outline, JSU, soalan PB/PA, jadual waktu dan semakan fail kursus.',
+          linkLabel: 'Buka Bahan Kurikulum AJK',
+          linkUrl: '#' // Tampal pautan folder/dokumen/laman AJK di sini
+        },
+        {
+          code: 'AJK 02',
+          color: 'amber',
+          name: 'Jawatankuasa Keselamatan & Kesihatan Pekerjaan (OSH)',
+          lead: 'Penyelaras OSH & Keselamatan Bengkel',
+          scope: 'Pemantauan PPE, dokumen HIRARC, audit keselamatan bengkel dan pelan kecemasan.',
+          linkLabel: 'Buka Dokumen OSH & SOP',
+          linkUrl: '#'
+        },
+        {
+          code: 'AJK 03',
+          color: 'emerald',
+          name: 'Jawatankuasa Aset, Stor & Penyelenggaraan Mesin',
+          lead: 'Pegawai Aset & Penyelaras Stor JTMP',
+          scope: 'Kawalan stok Kad Petak, rekod penyelenggaraan mesin (PPM) dan permohonan PCG.',
+          linkLabel: 'Buka Rekod Aset & Stor',
+          linkUrl: '#kadPetak' // Boleh paut terus ke tab portal seperti #kadPetak atau URL luar
+        },
+        {
+          code: 'AJK 04',
+          color: 'indigo',
+          name: 'Jawatankuasa Kualiti, CQI & Akreditasi (MQA / JPK)',
+          lead: 'Penyelaras Jaminan Kualiti JTMP',
+          scope: 'Analisis CLORR, pelaporan penambahbaikan berterusan (CQI) dan dokumentasi audit.',
+          linkLabel: 'Buka Folder Kualiti & CQI',
+          linkUrl: '#'
+        },
+        {
+          code: 'AJK 05',
+          color: 'rose',
+          name: 'Jawatankuasa Projek Tahun Akhir (PTA) & Inovasi',
+          lead: 'Penyelaras PTA & Pertandingan Kemahiran',
+          scope: 'Pemantauan penyeliaan PTA pelajar DVM, inovasi rekacipta dan penyertaan pertandingan.',
+          linkLabel: 'Buka Portal / Fail PTA',
+          linkUrl: '#'
+        },
+        {
+          code: 'AJK 06',
+          color: 'violet',
+          name: 'Jawatankuasa Latihan Industri (OJT) & Jaringan TAC',
+          lead: 'Penyelaras OJT & Perhubungan Industri',
+          scope: 'Penempatan latihan industri, lawatan penyeliaan dan kolaborasi panel penasihat industri.',
+          linkLabel: 'Buka Dokumen OJT & TAC',
+          linkUrl: '#'
+        },
+        {
+          code: 'AJK 07',
+          color: 'cyan',
+          name: 'Jawatankuasa Dokumentasi, OPR & Portal Digital',
+          lead: 'Penyelaras Dokumentasi & Media JTMP',
+          scope: 'Pelaporan One Page Report (OPR), fotografi aktiviti, galeri dan pengurusan portal web.',
+          linkLabel: 'Buka Sistem Auto OPR',
+          linkUrl: '#opr'
+        },
+        {
+          code: 'AJK 08',
+          color: 'amber',
+          name: 'Jawatankuasa Hal Ehwal Pelajar & Kebajikan Bengkel',
+          lead: 'Penyelaras Disiplin & Aktiviti Pelajar',
+          scope: 'Pengurusan kehadiran bengkel, program pembangunan sahsiah dan aktiviti pelajar JTMP.',
+          linkLabel: 'Buka Rekod Aktiviti Pelajar',
+          linkUrl: '#'
+        }
+      ],
+
+      // Pautan Folder Google Drive
       driveFolders: {
         profil: '',
         kurikulum: '',
@@ -1253,23 +1402,17 @@
         borangPertanyaan: '#'
       },
 
-      // GAMBAR HERO BENGKEL LALAI (diganti automatik jika tab Gambar_Hero di Google Sheets mempunyai data)
-      // Boleh guna fail dalam folder GitHub seperti 'images/bengkel-cnc.jpg' ATAU pautan Google Drive.
-      heroPhotos: [
-        // Contoh (buang tanda // jika mahu guna fail gambar terus dari GitHub):
-        // { title: 'Bengkel CNC & Pemesinan Industri', field: 'Pemesinan Industri', imageUrl: 'images/bengkel-cnc.jpg' },
-        // { title: 'Bengkel Fabrikasi & Kimpalan', field: 'Teknologi Kimpalan', imageUrl: 'images/bengkel-kimpalan.jpg' },
-        // { title: 'Bengkel Diagnostik Automotif', field: 'Teknologi Automotif', imageUrl: 'images/bengkel-automotif.jpg' }
-      ],
+      // GAMBAR HERO BENGKEL LALAI
+      heroPhotos: [],
 
-      // BERITA & PENGUMUMAN LALAI (diganti automatik apabila Google Sheets disambungkan)
+      // BERITA & PENGUMUMAN LALAI
       announcements: [
         {
           date: 'Terkini 2026',
           tag: 'Portal',
           color: 'cyan',
           title: 'Pelancaran Portal Digital Bersepadu JTMP',
-          desc: 'Integrasi Sistem Auto OPR, Dashboard Kad Petak, dan repositori Google Drive jabatan kini aktif.',
+          desc: 'Integrasi Sistem Auto OPR, Dashboard Kad Petak, Carta Organisasi, dan repositori Google Drive jabatan kini aktif.',
           link: ''
         },
         {
@@ -1290,7 +1433,7 @@
         }
       ],
 
-      // GALERI FOTO BENGKEL LALAI (diganti automatik apabila tab Galeri_Foto di Google Sheets diisi)
+      // GALERI FOTO BENGKEL LALAI
       galleryPhotos: [
         {
           category: 'Pemesinan Industri',
@@ -1339,19 +1482,20 @@
       { program: 'Teknologi Automotif', accent: 'rose', year: 'PTA 2026', title: 'Kit Simulasi Diagnostik Sensor Enjin EFI', summary: 'Panel latihan mudah alih bagi demonstrasi litar sensor elektronik enjin serta pengesanan kod ralat OBD secara masa nyata.' }
     ];
 
-    // State Dinamik (dikemas kini oleh Google Sheets jika disambung)
     let liveState = {
       announcements: [...PORTAL_CONFIG.announcements],
       galleryPhotos: [...PORTAL_CONFIG.galleryPhotos],
       heroPhotos: [...PORTAL_CONFIG.heroPhotos]
     };
 
+    let activeOrgTab = 'jabatan';
     let activeGalleryFilter = 'ALL';
     let currentHeroIndex = 0;
     let heroTimer = null;
+    let isModalZoomed = false;
     const loadedFrames = { opr: false, kadPetak: false };
 
-    // --- UTILITI KESELAMATAN & PAUTAN GAMBAR GOOGLE DRIVE ---
+    // --- UTILITI ---
     function escapeHtml(str) {
       return String(str || '')
         .replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -1360,8 +1504,7 @@
 
     /**
      * Menukar pautan perkongsian Google Drive biasa kepada pautan imej terus
-     * Contoh input: https://drive.google.com/file/d/FILE_ID/view?usp=sharing
-     * Output:       https://lh3.googleusercontent.com/d/FILE_ID
+     * supaya gambar terpampang terus pada halaman tanpa perlu tekan link Google Drive.
      */
     function normalizeImageUrl(url) {
       if (!url) return '';
@@ -1388,6 +1531,179 @@
       return input && input.startsWith('http') ? input : 'https://drive.google.com';
     }
 
+    // --- PAPARAN TERUS CARTA ORGANISASI (JABATAN + 3 PROGRAM) & AJK ---
+    function openProgramTab(orgKey) {
+      navigateTo('profil');
+      switchOrgTab(orgKey);
+    }
+
+    function switchOrgTab(orgKey) {
+      activeOrgTab = orgKey;
+
+      // Kemas kini gaya butang tab aktif
+      const tabActiveMap = {
+        jabatan: 'bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-500/20',
+        pemesinan: 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20',
+        kimpalan: 'bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20',
+        automotif: 'bg-rose-500 text-white shadow-lg shadow-rose-500/20'
+      };
+
+      document.querySelectorAll('.org-tab-btn').forEach(btn => {
+        const key = btn.dataset.orgTab;
+        if (key === orgKey) {
+          btn.className = `org-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${tabActiveMap[key] || tabActiveMap.jabatan}`;
+        } else {
+          btn.className = 'org-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800/90 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700/80 transition';
+        }
+      });
+
+      renderOrgChartStage(orgKey);
+
+      // Papar ruangan AJK Jabatan apabila tab 'jabatan' dipilih
+      const ajkSection = document.getElementById('department-ajk-section');
+      ajkSection.classList.toggle('hidden', orgKey !== 'jabatan');
+      if (orgKey === 'jabatan') renderDepartmentAJK();
+    }
+
+    function renderOrgChartStage(orgKey) {
+      const cfg = PORTAL_CONFIG.orgCharts[orgKey] || PORTAL_CONFIG.orgCharts.jabatan;
+      const imgUrl = normalizeImageUrl(cfg.imageUrl);
+      const borderMap = {
+        cyan: 'border-cyan-500/30',
+        amber: 'border-amber-500/30',
+        rose: 'border-rose-500/30'
+      };
+      const badgeMap = {
+        cyan: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+        amber: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        rose: 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+      };
+
+      const extraProgramBtns = cfg.workshopKey
+        ? `<div class="flex flex-wrap gap-2">
+             <button onclick="openWorkshopCategory('${cfg.workshopKey}')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">Lihat Teknologi Bengkel</button>
+             <button onclick="navigateTo('kurikulum')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">Dokumen Kurikulum</button>
+           </div>`
+        : '';
+
+      const chartMediaMarkup = imgUrl
+        ? `<div class="relative bg-steel-950/90 p-3 sm:p-5 flex flex-col items-center">
+             <img
+               src="${escapeHtml(imgUrl)}"
+               alt="${escapeHtml(cfg.title)}"
+               onclick="openOrgChartLightbox('${orgKey}')"
+               class="w-full max-h-[760px] object-contain rounded-2xl border border-slate-800 shadow-2xl cursor-zoom-in hover:brightness-105 transition"
+             />
+             <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+               <button onclick="openOrgChartLightbox('${orgKey}')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">
+                 <span>🔍 Zum Penuh Carta Organisasi</span>
+               </button>
+               <a href="${escapeHtml(imgUrl)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 transition">
+                 <span>Buka Imej Resolusi Penuh &#8599;</span>
+               </a>
+             </div>
+           </div>`
+        : `<div class="bg-steel-950/80 blueprint-grid-fine p-8 sm:p-14 text-center flex flex-col items-center justify-center min-h-[340px]">
+             <div class="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-700 flex items-center justify-center text-2xl mb-4 shadow-lg">🏛️</div>
+             <h4 class="font-display text-2xl font-bold text-white">Ruangan Paparan Langsung: ${escapeHtml(cfg.title)}</h4>
+             <p class="text-xs sm:text-sm text-slate-400 max-w-xl mt-2 leading-relaxed">
+               Gambar carta organisasi akan <strong>terus terpampang penuh di sini</strong> sebaik sahaja anda mengisi nama fail gambar (contoh: <code class="text-cyan-300 bg-slate-900 px-1.5 py-0.5 rounded">images/carta-${orgKey}.jpg</code>) atau pautan imej Google Drive pada bahagian <code class="text-amber-300 bg-slate-900 px-1.5 py-0.5 rounded">PORTAL_CONFIG.orgCharts.${orgKey}.imageUrl</code>.
+             </p>
+             <div class="mt-5 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] text-slate-300">
+               <span>Tip: Format gambar <strong>PNG / JPG</strong> (lebar 1600px–2400px) supaya nama &amp; jawatan nampak tajam.</span>
+             </div>
+           </div>`;
+
+      document.getElementById('org-chart-stage').innerHTML = `
+        <div class="glass-panel rounded-3xl overflow-hidden border ${borderMap[cfg.accent] || borderMap.cyan} shadow-2xl">
+          <div class="px-6 py-5 bg-steel-900/90 border-b border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase border ${badgeMap[cfg.accent] || badgeMap.cyan}">CARTA ORGANISASI RASMI</span>
+                <span class="text-[11px] text-slate-400">${escapeHtml(cfg.updatedText || '')}</span>
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">${escapeHtml(cfg.title)}</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-0.5">${escapeHtml(cfg.subtitle)}</p>
+            </div>
+            ${extraProgramBtns}
+          </div>
+          ${chartMediaMarkup}
+        </div>
+      `;
+    }
+
+    function openOrgChartLightbox(orgKey) {
+      const cfg = PORTAL_CONFIG.orgCharts[orgKey];
+      if (!cfg || !cfg.imageUrl) return;
+      openDetailModal('Carta Organisasi Rasmi', cfg.title, cfg.subtitle, normalizeImageUrl(cfg.imageUrl), cfg.updatedText || '');
+    }
+
+    function renderDepartmentAJK() {
+      const q = (document.getElementById('ajk-search-input')?.value || '').trim().toLowerCase();
+      const list = (PORTAL_CONFIG.departmentCommittees || []).filter(item => {
+        if (!q) return true;
+        return (item.name || '').toLowerCase().includes(q)
+          || (item.lead || '').toLowerCase().includes(q)
+          || (item.scope || '').toLowerCase().includes(q)
+          || (item.code || '').toLowerCase().includes(q);
+      });
+
+      const badgeColors = {
+        cyan: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+        amber: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        emerald: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+        indigo: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+        rose: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+        violet: 'bg-violet-500/15 text-violet-300 border-violet-500/30'
+      };
+
+      const grid = document.getElementById('department-ajk-grid');
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full py-10 text-center text-sm text-slate-500">Tiada jawatankuasa sepadan dengan carian anda.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(ajk => {
+        const url = (ajk.linkUrl || '').trim();
+        const isInternalTab = url.startsWith('#') && url.length > 1;
+        const isUnset = !url || url === '#';
+
+        let actionMarkup = '';
+        if (isInternalTab) {
+          const targetTab = url.slice(1);
+          actionMarkup = `<button onclick="navigateTo('${escapeHtml(targetTab)}')" class="w-full py-2.5 px-3.5 rounded-xl text-xs font-bold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 transition flex items-center justify-between">
+            <span>${escapeHtml(ajk.linkLabel || 'Buka AJK')}</span>
+            <span>&rarr;</span>
+          </button>`;
+        } else if (isUnset) {
+          actionMarkup = `<span class="w-full py-2.5 px-3.5 rounded-xl text-xs font-semibold bg-slate-900/90 text-slate-500 border border-slate-800 flex items-center justify-between">
+            <span>Pautan AJK Belum Diisi</span>
+            <span class="text-[10px]">PORTAL_CONFIG</span>
+          </span>`;
+        } else {
+          actionMarkup = `<a href="${escapeHtml(url)}" target="_blank" rel="noopener" class="w-full py-2.5 px-3.5 rounded-xl text-xs font-bold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 transition flex items-center justify-between">
+            <span>${escapeHtml(ajk.linkLabel || 'Buka Pautan AJK')}</span>
+            <span>&#8599;</span>
+          </a>`;
+        }
+
+        return `
+          <div class="glass-panel glass-panel-hover rounded-2xl p-5 border border-slate-800 hover:border-cyan-400/40 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold border ${badgeColors[ajk.color] || badgeColors.cyan}">${escapeHtml(ajk.code)}</span>
+                <span class="text-[10px] font-semibold text-slate-500 uppercase">AJK Jabatan</span>
+              </div>
+              <h4 class="font-display text-xl font-bold text-white leading-snug">${escapeHtml(ajk.name)}</h4>
+              <p class="text-xs font-semibold text-amber-300 mt-1">${escapeHtml(ajk.lead)}</p>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed">${escapeHtml(ajk.scope)}</p>
+            </div>
+            <div>${actionMarkup}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
     // --- ENJIN SEGERAK GOOGLE SHEETS (BERITA, GALERI & HERO) ---
     function isPortalSheetConfigured() {
       return PORTAL_CONFIG.portalSheetUrl && PORTAL_CONFIG.portalSheetUrl.startsWith('https://script.google.com/');
@@ -1396,12 +1712,7 @@
     function setSheetSyncBadge(mode, text) {
       const dot = document.getElementById('sheet-sync-dot');
       const label = document.getElementById('sheet-sync-label');
-      const colors = {
-        online: 'bg-emerald-400',
-        loading: 'bg-amber-400 animate-pulse',
-        idle: 'bg-slate-400',
-        error: 'bg-rose-400'
-      };
+      const colors = { online: 'bg-emerald-400', loading: 'bg-amber-400 animate-pulse', idle: 'bg-slate-400', error: 'bg-rose-400' };
       if (dot) dot.className = `w-1.5 h-1.5 rounded-full ${colors[mode] || colors.idle}`;
       if (label) label.textContent = text;
     }
@@ -1454,7 +1765,7 @@
       }
     }
 
-    // --- SLAID GAMBAR SEBENAR BENGKEL (HERO) ---
+    // --- SLAID GAMBAR HERO ---
     function setHeroCardMode(mode) {
       const animView = document.getElementById('hero-card-anim-view');
       const photoView = document.getElementById('hero-card-photo-view');
@@ -1481,7 +1792,6 @@
       const validSlides = (liveState.heroPhotos || []).filter(p => p && p.imageUrl);
 
       if (heroTimer) clearInterval(heroTimer);
-
       if (validSlides.length === 0) {
         container.innerHTML = '';
         controls.classList.add('hidden');
@@ -1504,9 +1814,7 @@
       updateHeroSlideUI(validSlides);
       setHeroCardMode('photo');
 
-      if (validSlides.length > 1) {
-        heroTimer = setInterval(() => stepHeroSlide(1), 6500);
-      }
+      if (validSlides.length > 1) heroTimer = setInterval(() => stepHeroSlide(1), 6500);
     }
 
     function updateHeroSlideUI(validSlides) {
@@ -1514,13 +1822,9 @@
       if (!slide) return;
       const imgUrl = normalizeImageUrl(slide.imageUrl);
 
-      document.querySelectorAll('.hero-slide-img').forEach((img, idx) => {
-        img.classList.toggle('active', idx === currentHeroIndex);
-      });
+      document.querySelectorAll('.hero-slide-img').forEach((img, idx) => img.classList.toggle('active', idx === currentHeroIndex));
       document.querySelectorAll('#hero-slide-dots button').forEach((dot, idx) => {
-        dot.className = idx === currentHeroIndex
-          ? 'h-1.5 w-3.5 rounded-full bg-cyan-400 transition'
-          : 'h-1.5 w-1.5 rounded-full bg-slate-600 transition';
+        dot.className = idx === currentHeroIndex ? 'h-1.5 w-3.5 rounded-full bg-cyan-400 transition' : 'h-1.5 w-1.5 rounded-full bg-slate-600 transition';
       });
 
       document.getElementById('hero-slide-caption').textContent = slide.title || 'Bengkel JTMP';
@@ -1550,7 +1854,7 @@
       openDetailModal(slide.field || 'Bengkel JTMP', slide.title || 'Gambar Bengkel', 'Dokumentasi suasana bengkel Jabatan Teknologi Mekanikal dan Pembuatan, Kolej Vokasional Labuan.', normalizeImageUrl(slide.imageUrl), '');
     }
 
-    // --- PAPARAN GOOGLE DRIVE KURIKULUM ---
+    // --- GOOGLE DRIVE KURIKULUM ---
     function loadDriveViewer(section, folderKey) {
       const labels = {
         kurikulum: 'Kurikulum Akademik (Folder Induk)',
@@ -1561,13 +1865,10 @@
       };
       const rawVal = PORTAL_CONFIG.driveFolders[folderKey] || PORTAL_CONFIG.driveFolders.kurikulum;
       const folderId = extractDriveFolderId(rawVal);
-      const titleEl = document.getElementById('drive-viewer-title');
-      const extBtn = document.getElementById('drive-viewer-open-ext');
+      document.getElementById('drive-viewer-title').textContent = `Paparan Folder Google Drive — ${labels[folderKey] || 'Dokumen'}`;
+      document.getElementById('drive-viewer-open-ext').href = getDriveFolderUrl(rawVal);
+
       const container = document.getElementById('drive-viewer-container');
-
-      titleEl.textContent = `Paparan Folder Google Drive — ${labels[folderKey] || 'Dokumen'}`;
-      extBtn.href = getDriveFolderUrl(rawVal);
-
       if (folderId) {
         container.innerHTML = `<iframe src="https://drive.google.com/embeddedfolderview?id=${folderId}#list" class="w-full h-[420px] rounded-2xl bg-white border-0" title="Folder Google Drive"></iframe>`;
       } else {
@@ -1576,10 +1877,9 @@
             <div class="w-12 h-12 mx-auto rounded-2xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 flex items-center justify-center font-bold">GD</div>
             <h4 class="font-bold text-white text-sm">Folder Google Drive Belum Dipautkan</h4>
             <p class="text-xs text-slate-400 leading-relaxed">
-              Tampal pautan folder Google Drive anda pada <code class="text-cyan-300">PORTAL_CONFIG.driveFolders.${folderKey}</code> di dalam fail HTML ini. Sebaik sahaja dipautkan, senarai fail PDF &amp; nota yang dimuat naik pensyarah akan muncul terus di sini.
+              Tampal pautan folder Google Drive anda pada <code class="text-cyan-300">PORTAL_CONFIG.driveFolders.${folderKey}</code> di dalam fail HTML ini.
             </p>
-          </div>
-        `;
+          </div>`;
       }
     }
 
@@ -1590,10 +1890,7 @@
       if (target) target.classList.remove('hidden');
 
       document.getElementById('mobile-menu').classList.add('hidden');
-
-      document.querySelectorAll('.nav-link').forEach(el => {
-        el.classList.remove('bg-cyan-500/15', 'text-cyan-300');
-      });
+      document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('bg-cyan-500/15', 'text-cyan-300'));
       const activeBtn = document.querySelector(`[data-nav="${viewName}"]`);
       if (activeBtn) activeBtn.classList.add('bg-cyan-500/15', 'text-cyan-300');
 
@@ -1606,36 +1903,20 @@
         loadedFrames.kadPetak = true;
       }
 
-      const footer = document.getElementById('portal-footer');
-      footer.classList.toggle('hidden', viewName === 'opr' || viewName === 'kadPetak');
-
-      if (window.location.hash !== '#' + viewName) {
-        history.replaceState(null, '', '#' + viewName);
-      }
+      document.getElementById('portal-footer').classList.toggle('hidden', viewName === 'opr' || viewName === 'kadPetak');
+      if (window.location.hash !== '#' + viewName) history.replaceState(null, '', '#' + viewName);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function toggleMobileMenu() {
-      document.getElementById('mobile-menu').classList.toggle('hidden');
-    }
-
-    function scrollToPrograms() {
-      const el = document.getElementById('section-programs');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function openWorkshopCategory(cat) {
-      navigateTo('bengkel');
-      filterWorkshop(cat);
-    }
-
+    function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+    function openWorkshopCategory(cat) { navigateTo('bengkel'); filterWorkshop(cat); }
     function reloadSystemFrame(key) {
       const frame = document.getElementById(`iframe-${key}`);
       frame.src = key === 'opr' ? PORTAL_CONFIG.oprUrl : PORTAL_CONFIG.kadPetakUrl;
       loadedFrames[key] = true;
     }
 
-    // --- RENDER BERITA & PENGUMUMAN ---
+    // --- RENDER BERITA, BENGKEL, PROJEK, GALERI, VIDEO ---
     function renderAnnouncements() {
       const badgeMap = {
         cyan: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
@@ -1650,9 +1931,7 @@
       }
       el.innerHTML = liveState.announcements.map(a => {
         const colorKey = (a.color || 'cyan').toLowerCase();
-        const linkMarkup = a.link
-          ? `<a href="${escapeHtml(a.link)}" target="_blank" rel="noopener" class="inline-block mt-2 text-[11px] font-bold text-cyan-400 hover:text-cyan-300">Pautan Lanjut &#8599;</a>`
-          : '';
+        const linkMarkup = a.link ? `<a href="${escapeHtml(a.link)}" target="_blank" rel="noopener" class="inline-block mt-2 text-[11px] font-bold text-cyan-400 hover:text-cyan-300">Pautan Lanjut &#8599;</a>` : '';
         return `
           <div class="p-4 rounded-2xl bg-steel-950/75 border border-slate-800 hover:border-slate-700 transition">
             <div class="flex items-center justify-between gap-2 mb-1.5">
@@ -1662,12 +1941,10 @@
             <h4 class="text-sm font-bold text-white">${escapeHtml(a.title)}</h4>
             <p class="text-xs text-slate-400 mt-1 leading-relaxed">${escapeHtml(a.desc)}</p>
             ${linkMarkup}
-          </div>
-        `;
+          </div>`;
       }).join('');
     }
 
-    // --- RENDER BENGKEL ---
     function filterWorkshop(cat) {
       document.querySelectorAll('.ws-filter-btn').forEach(btn => {
         btn.className = btn.dataset.wsCat === cat
@@ -1687,14 +1964,10 @@
             <h3 class="font-display text-xl font-bold text-white">${w.title}</h3>
             <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">${w.desc}</p>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-500 font-medium">
-            Bengkel JTMP • Kolej Vokasional Labuan
-          </div>
-        </div>
-      `).join('');
+          <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-500 font-medium">Bengkel JTMP • Kolej Vokasional Labuan</div>
+        </div>`).join('');
     }
 
-    // --- RENDER PROJEK ---
     function renderProjects() {
       const accentMap = {
         cyan: 'text-cyan-300 bg-cyan-500/15 border-cyan-500/30',
@@ -1711,11 +1984,8 @@
             <h3 class="font-display text-xl font-bold text-white">${p.title}</h3>
             <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">${p.summary}</p>
           </div>
-          <button onclick="openProjectDetail(${idx})" class="mt-5 w-full py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-300 transition">
-            Lihat Perincian Projek
-          </button>
-        </div>
-      `).join('');
+          <button onclick="openProjectDetail(${idx})" class="mt-5 w-full py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-300 transition">Lihat Perincian Projek</button>
+        </div>`).join('');
     }
 
     function openProjectDetail(idx) {
@@ -1724,7 +1994,6 @@
       openDetailModal(`${p.program} • ${p.year}`, p.title, p.summary, '', '');
     }
 
-    // --- RENDER GALERI FOTO BENGKEL (DENGAN LIGHTBOX) ---
     function filterGallery(cat) {
       activeGalleryFilter = cat;
       document.querySelectorAll('.gal-filter-btn').forEach(btn => {
@@ -1738,7 +2007,6 @@
     function renderGallery() {
       const items = (liveState.galleryPhotos || []).filter(g => activeGalleryFilter === 'ALL' || g.category === activeGalleryFilter);
       const container = document.getElementById('gallery-cards');
-
       if (items.length === 0) {
         container.innerHTML = `<div class="col-span-full py-12 text-center text-slate-500 text-sm">Tiada gambar atau berita dalam kategori ini.</div>`;
         return;
@@ -1766,15 +2034,11 @@
                 <h3 class="font-display text-xl font-bold text-white leading-snug">${escapeHtml(g.title)}</h3>
                 <p class="text-xs text-slate-400 mt-1.5 leading-relaxed line-clamp-3">${escapeHtml(g.desc)}</p>
               </div>
-              <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-cyan-400 group-hover:text-cyan-300">
-                Lihat Paparan Penuh &rarr;
-              </span>
+              <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-cyan-400 group-hover:text-cyan-300">Lihat Paparan Penuh &rarr;</span>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join('');
 
-      // Papar album folder Drive automatik jika folder Galeri diisi
       const galDriveId = extractDriveFolderId(PORTAL_CONFIG.driveFolders.galeri);
       const embedWrap = document.getElementById('gallery-drive-embed-wrap');
       if (galDriveId) {
@@ -1794,7 +2058,6 @@
       openDetailModal(item.category || 'Galeri JTMP', item.title, item.desc, normalizeImageUrl(item.imageUrl), item.date || '');
     }
 
-    // --- RENDER VIDEO ---
     function renderVideos() {
       document.getElementById('video-grid').innerHTML = PORTAL_CONFIG.videos.map(v => {
         if (v.youtubeId) {
@@ -1805,8 +2068,7 @@
                 <span class="text-[10px] font-bold uppercase text-cyan-400">${escapeHtml(v.program)}</span>
                 <h4 class="text-sm font-bold text-white mt-0.5">${escapeHtml(v.title)}</h4>
               </div>
-            </div>
-          `;
+            </div>`;
         }
         return `
           <div class="rounded-2xl overflow-hidden bg-steel-950 border border-slate-800 flex flex-col justify-between p-5">
@@ -1818,12 +2080,29 @@
               <span class="text-[10px] font-bold uppercase text-cyan-400">${escapeHtml(v.program)}</span>
               <h4 class="text-sm font-bold text-white mt-0.5">${escapeHtml(v.title)}</h4>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join('');
     }
 
-    // --- MODAL LIGHTBOX ---
+    // --- MODAL LIGHTBOX DENGAN FUNGSI ZUM ---
+    function setModalZoom(zoomed) {
+      isModalZoomed = zoomed;
+      const imgEl = document.getElementById('modal-image');
+      const wrapEl = document.getElementById('modal-image-wrap');
+      const btnEl = document.getElementById('modal-zoom-btn');
+      if (zoomed) {
+        imgEl.className = 'w-[150%] max-w-none h-auto transition-all duration-300 cursor-zoom-out';
+        wrapEl.classList.remove('items-center', 'justify-center');
+        btnEl.textContent = 'Sesuaikan Skrin';
+      } else {
+        imgEl.className = 'max-h-[72vh] w-auto object-contain transition-all duration-300 cursor-zoom-in';
+        wrapEl.classList.add('items-center', 'justify-center');
+        btnEl.textContent = 'Zum 150%';
+      }
+    }
+
+    function toggleModalZoom() { setModalZoom(!isModalZoomed); }
+
     function openDetailModal(tag, title, body, imgUrl = '', dateStr = '') {
       document.getElementById('modal-tag').textContent = tag || 'JTMP';
       document.getElementById('modal-title').textContent = title || '';
@@ -1831,21 +2110,26 @@
 
       const imgWrap = document.getElementById('modal-image-wrap');
       const imgEl = document.getElementById('modal-image');
+      const zoomBtn = document.getElementById('modal-zoom-btn');
+      const openRaw = document.getElementById('modal-open-raw');
+
       if (imgUrl) {
         imgEl.src = imgUrl;
         imgWrap.classList.remove('hidden');
+        zoomBtn.classList.remove('hidden');
+        openRaw.href = imgUrl;
+        openRaw.classList.remove('hidden');
+        setModalZoom(false);
       } else {
         imgEl.src = '';
         imgWrap.classList.add('hidden');
+        zoomBtn.classList.add('hidden');
+        openRaw.classList.add('hidden');
       }
 
       const dateEl = document.getElementById('modal-date');
-      if (dateStr) {
-        dateEl.textContent = dateStr;
-        dateEl.classList.remove('hidden');
-      } else {
-        dateEl.classList.add('hidden');
-      }
+      if (dateStr) { dateEl.textContent = dateStr; dateEl.classList.remove('hidden'); }
+      else { dateEl.classList.add('hidden'); }
 
       const m = document.getElementById('detail-modal');
       m.classList.remove('hidden');
@@ -1883,10 +2167,8 @@
         w = canvas.width = canvas.offsetWidth;
         h = canvas.height = canvas.offsetHeight;
         particles = Array.from({ length: Math.min(44, Math.floor(w / 30)) }, () => ({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.4,
-          vy: (Math.random() - 0.5) * 0.4,
+          x: Math.random() * w, y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
           r: Math.random() * 2 + 1,
           color: Math.random() > 0.35 ? 'rgba(6, 182, 212, 0.7)' : 'rgba(249, 115, 22, 0.7)'
         }));
@@ -1908,33 +2190,20 @@
           p.x += p.vx; p.y += p.vy;
           if (p.x < 0 || p.x > w) p.vx *= -1;
           if (p.y < 0 || p.y > h) p.vy *= -1;
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = p.color; ctx.fill();
 
           for (let j = i + 1; j < particles.length; j++) {
             const p2 = particles[j];
             const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
             if (dist < 110) {
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(p2.x, p2.y);
-              ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 110) * 0.16})`;
-              ctx.lineWidth = 1;
-              ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 110) * 0.16})`; ctx.lineWidth = 1; ctx.stroke();
             }
           }
-
           const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
           if (mDist < 135) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = `rgba(249, 115, 22, ${(1 - mDist / 135) * 0.35})`;
-            ctx.lineWidth = 1.2;
-            ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = `rgba(249, 115, 22, ${(1 - mDist / 135) * 0.35})`; ctx.lineWidth = 1.2; ctx.stroke();
           }
         }
         requestAnimationFrame(draw);
@@ -1962,7 +2231,6 @@
         document.getElementById('hod-photo-box').innerHTML = `<img src="${escapeHtml(normalizeImageUrl(PORTAL_CONFIG.hodPhotoUrl))}" alt="${escapeHtml(PORTAL_CONFIG.hodName)}" class="w-full h-full object-cover" />`;
       }
 
-      document.getElementById('drive-btn-profil').href = getDriveFolderUrl(PORTAL_CONFIG.driveFolders.profil);
       document.getElementById('drive-btn-kurikulum').href = getDriveFolderUrl(PORTAL_CONFIG.driveFolders.kurikulum);
       document.getElementById('drive-btn-pdp').href = getDriveFolderUrl(PORTAL_CONFIG.driveFolders.pdp);
       document.getElementById('drive-btn-sop').href = getDriveFolderUrl(PORTAL_CONFIG.driveFolders.sop);
@@ -1978,6 +2246,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       applyConfig();
+      switchOrgTab('jabatan');
       renderAnnouncements();
       filterWorkshop('ALL');
       renderProjects();
@@ -1989,8 +2258,6 @@
       setInterval(updateClock, 30000);
       animateCounters();
       initHeroCanvas();
-
-      // Muat turun berita, galeri & gambar hero terkini daripada Google Sheets
       fetchPortalSheetData(false);
 
       const validViews = ['home', 'profil', 'kurikulum', 'digital', 'bengkel', 'projek', 'industri', 'galeri', 'hubungi', 'opr', 'kadPetak'];
@@ -1998,6 +2265,8 @@
       navigateTo(validViews.includes(hash) ? hash : 'home');
     });
   </script>
-<script type="module" src="./firebase-auth-jtmp.js" data-lock="sistem"></script>
+
+  <!-- Integrasi Whitelist Firebase Authentication & Firestore (Kekal Aktif) -->
+  <script type="module" src="./firebase-auth-jtmp.js" data-lock="sistem"></script>
 </body>
 </html>
