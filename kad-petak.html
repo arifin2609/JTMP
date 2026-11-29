@@ -94,6 +94,110 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL MAKLUMAT UTAMA KAD PETAK (KAD BAHARU / EDIT) ==================== -->
+    <div id="card-info-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 my-8 fade-in border border-slate-200">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <div>
+                    <h3 id="card-info-modal-title" class="text-lg font-bold text-slate-900">Cipta Kad Petak Baharu</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Isi maklumat utama Kad Petak sebelum merekod transaksi stok.</p>
+                </div>
+                <button onclick="closeCardInfoModal()" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="card-info-form" onsubmit="saveCardInfoModal(event)" class="mt-5 space-y-4">
+                <input type="hidden" id="card-info-mode" value="create">
+
+                <!-- a. No. Rujukan Kad Petak -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+                        a. No. Rujukan Kad Petak <span class="text-blue-600 font-normal">(TPI/2026/xxx)</span> <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="card-ref-no" required placeholder="TPI/2026/001" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition">
+                </div>
+
+                <!-- b. Agensi / Program -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+                        b. Agensi / Program <span class="text-slate-400 font-normal">(Pilihan Panel Admin)</span> <span class="text-red-500">*</span>
+                    </label>
+                    <select id="card-agensi" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition">
+                        <!-- Diisi secara dinamik -->
+                    </select>
+                </div>
+
+                <!-- c. Perihal Stok -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+                        c. Perihal Stok <span class="text-slate-400 font-normal">(Nama Stok)</span> <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="card-perihal" required placeholder="cth: RING FILE A4" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition">
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+                    <button type="button" onclick="closeCardInfoModal()" class="px-4 py-2.5 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+                        Batal
+                    </button>
+                    <button type="submit" id="card-info-submit-btn" class="px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm transition flex items-center gap-2">
+                        <i data-lucide="save" class="w-4 h-4"></i>
+                        Simpan Kad Petak
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL PENGESAHAN PADAM BARIS (ADMIN / PEGAWAI AGENSI) ==================== -->
+    <div id="delete-row-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 fade-in border border-slate-200">
+            <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-3">
+                    <div class="p-2.5 rounded-xl bg-amber-50 text-amber-600 shrink-0">
+                        <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Pengesahan Padam Baris</h3>
+                        <p class="text-xs text-slate-500">Hanya Admin atau Pegawai bagi agensi/program ini dibenarkan.</p>
+                    </div>
+                </div>
+                <button onclick="closeDeleteRowAuthModal()" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <form onsubmit="verifyAndDeleteRow(event)" class="mt-4 space-y-4">
+                <input type="hidden" id="pending-delete-row-idx" value="-1">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+                    <span class="font-semibold text-slate-700">Agensi / Program Kad:</span>
+                    <div id="auth-target-agensi" class="font-bold text-blue-800 mt-0.5">-</div>
+                </div>
+
+                <div>
+                    <label for="delete-auth-input" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Masukkan Kata Laluan Admin atau Nama Pegawai Agensi
+                    </label>
+                    <input type="text" id="delete-auth-input" required autocomplete="off" placeholder="Nama Pegawai berdaftar atau kata laluan Admin" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition">
+                </div>
+
+                <div id="delete-auth-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex items-center gap-2">
+                    <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                    <span id="delete-auth-error-msg">Akses ditolak.</span>
+                </div>
+
+                <div class="flex items-center justify-end gap-2.5 pt-2">
+                    <button type="button" onclick="closeDeleteRowAuthModal()" class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-4 py-2 text-sm font-semibold text-white bg-red-600 hover:bg-red-700 rounded-xl shadow-sm transition">
+                        Sahkan & Padam
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- ==================== MODAL TAMBAH / EDIT TRANSAKSI STOK ==================== -->
     <div id="row-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full p-6 my-8 fade-in border border-slate-200">
@@ -299,14 +403,14 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                         <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Dashboard Kad Petak</h2>
-                        <p class="text-sm text-slate-500 mt-0.5">Ringkasan inventori, perolehan stok PCG dan pengurusan kad petak rasmi.</p>
+                        <p id="dashboard-scope-subtitle" class="text-sm text-slate-500 mt-0.5">Ringkasan inventori, perolehan stok PCG dan pengurusan kad petak rasmi.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5">
                         <button onclick="syncFromCloud(true)" id="dashboard-sync-btn" class="px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-sm font-semibold rounded-xl shadow-xs transition flex items-center gap-2">
                             <i data-lucide="refresh-cw" id="dashboard-sync-icon" class="w-4 h-4 text-blue-600"></i>
                             Segar Semula Data
                         </button>
-                        <button onclick="createNewCard()" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl shadow-sm shadow-blue-600/20 transition flex items-center gap-2">
+                        <button onclick="openCardInfoModal('create')" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl shadow-sm shadow-blue-600/20 transition flex items-center gap-2">
                             <i data-lucide="plus-circle" class="w-4 h-4"></i>
                             Cipta Kad Petak Baharu
                         </button>
@@ -423,12 +527,12 @@
 
                     <!-- Bar Butang Tindakan Utama -->
                     <div class="flex flex-wrap items-center gap-2.5">
-                        <!-- Pilih Kad Sedia Ada -->
-                        <select id="editor-card-selector" onchange="selectCardFromDropdown(this.value)" class="px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-xs">
+                        <!-- Pilih Kad Sedia Ada (Dikategorikan mengikut Tahun & Agensi/Program) -->
+                        <select id="editor-card-selector" onchange="selectCardFromDropdown(this.value)" class="px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-xs max-w-xs sm:max-w-sm">
                             <!-- Diisi secara dinamik -->
                         </select>
 
-                        <button onclick="createNewCard()" class="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-sm font-medium rounded-xl transition flex items-center gap-2 shadow-xs">
+                        <button onclick="openCardInfoModal('create')" class="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-sm font-medium rounded-xl transition flex items-center gap-2 shadow-xs">
                             <i data-lucide="file-plus" class="w-4 h-4"></i>
                             Kad Baharu
                         </button>
@@ -452,43 +556,28 @@
                     </div>
                 </div>
 
-                <!-- Kad Maklumat Header (a, b, c) -->
-                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
-                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
-                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2">
-                            <i data-lucide="info" class="w-4 h-4 text-blue-600"></i>
-                            Maklumat Utama Kad Petak
-                        </h3>
-                        <span class="text-xs text-slate-400">Disimpan secara automatik semasa menaip</span>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                        <!-- a. No. Rujukan Kad Petak -->
+                <!-- Ringkasan Kad Aktif (Maklumat Utama Kad Petak kini di dalam modal Kad Baharu / Edit) -->
+                <div class="bg-white px-5 py-4 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">
-                                a. No. Rujukan Kad Petak <span class="text-blue-600 font-normal">(TPI/2026/xxx)</span>
-                            </label>
-                            <input type="text" id="card-ref-no" oninput="updateCurrentCardHeader()" placeholder="TPI/2026/001" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">No. Rujukan</span>
+                            <span id="display-card-ref-no" class="font-bold text-blue-700">-</span>
                         </div>
-
-                        <!-- b. Agensi (Dropdown Program xxx) -->
+                        <div class="hidden sm:block h-8 w-px bg-slate-200"></div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">
-                                b. Agensi / Program <span class="text-slate-400 font-normal">(Pilihan Panel Admin)</span>
-                            </label>
-                            <select id="card-agensi" onchange="updateCurrentCardHeader()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition">
-                                <!-- Diisi secara dinamik -->
-                            </select>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Agensi / Program</span>
+                            <span id="display-card-agensi" class="font-semibold text-slate-800">-</span>
                         </div>
-
-                        <!-- c. Perihal Stok -->
+                        <div class="hidden sm:block h-8 w-px bg-slate-200"></div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">
-                                c. Perihal Stok <span class="text-slate-400 font-normal">(Nama Stok)</span>
-                            </label>
-                            <input type="text" id="card-perihal" oninput="updateCurrentCardHeader()" placeholder="cth: RING FILE A4" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Perihal Stok</span>
+                            <span id="display-card-perihal" class="font-semibold text-slate-800">-</span>
                         </div>
                     </div>
+                    <button onclick="openCardInfoModal('edit')" class="self-start md:self-center px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition flex items-center gap-1.5 shrink-0">
+                        <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                        Edit Maklumat Kad
+                    </button>
                 </div>
 
                 <!-- Jadual Transaksi Stok (Format Lampiran A 2-Lapisan Header) -->
@@ -645,16 +734,21 @@
                                     <i data-lucide="users" class="w-5 h-5 text-blue-600"></i>
                                     Pengurusan Nama Pegawai
                                 </h3>
-                                <p class="text-xs text-slate-500 mt-0.5">Senarai ini akan muncul secara automatik pada dropdown Nama Pegawai.</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Tetapkan Nama Pegawai bersama Agensi / Program (digunakan untuk dropdown & kebenaran padam baris).</p>
                             </div>
 
                             <div class="p-5 space-y-4 flex-1">
-                                <form onsubmit="addOfficer(event)" class="flex gap-2">
-                                    <input type="text" id="new-officer-input" required placeholder="cth: ANWAR BIN HERMAN" class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition">
-                                    <button type="submit" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition flex items-center gap-1.5 shrink-0">
-                                        <i data-lucide="plus" class="w-4 h-4"></i>
-                                        Tambah
-                                    </button>
+                                <form onsubmit="addOfficer(event)" class="space-y-2.5">
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <input type="text" id="new-officer-input" required placeholder="cth: ANWAR BIN HERMAN" class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition">
+                                        <button type="submit" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition flex items-center justify-center gap-1.5 shrink-0">
+                                            <i data-lucide="plus" class="w-4 h-4"></i>
+                                            Tambah
+                                        </button>
+                                    </div>
+                                    <select id="new-officer-agency-select" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition">
+                                        <!-- Diisi secara dinamik -->
+                                    </select>
                                 </form>
 
                                 <ul id="admin-officers-list" class="divide-y divide-slate-100 border border-slate-100 rounded-xl overflow-hidden">
@@ -670,12 +764,12 @@
                                     <i data-lucide="building-2" class="w-5 h-5 text-indigo-600"></i>
                                     Pengurusan Nama Agensi / Program
                                 </h3>
-                                <p class="text-xs text-slate-500 mt-0.5">Format disyorkan: <span class="font-semibold text-slate-700">Program xxx</span> (akan dimasukkan automatik jika tiada awalan).</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Cipta dan urus senarai nama Agensi / Program mengikut keperluan anda.</p>
                             </div>
 
                             <div class="p-5 space-y-4 flex-1">
                                 <form onsubmit="addAgency(event)" class="flex gap-2">
-                                    <input type="text" id="new-agency-input" required placeholder="cth: Program Teknologi Pemesinan Industri" class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
+                                    <input type="text" id="new-agency-input" required placeholder="cth: Teknologi Pemesinan Industri" class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
                                     <button type="submit" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl transition flex items-center gap-1.5 shrink-0">
                                         <i data-lucide="plus" class="w-4 h-4"></i>
                                         Cipta
@@ -700,13 +794,12 @@
         /* =====================================================================
            1. KONFIGURASI & KEADAAN APLIKASI (STATE)
            ===================================================================== */
-        // PENTING UNTUK GOOGLE SITES:
-        // Tampal Web App URL Google Apps Script anda di antara tanda petikan di bawah sebelum Embed ke Google Sites.
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwLWc453nzU7y7KvZQw31G5r3Rk8ekORiTb0ljtcvblZtYIosGHNJg00tdkfknQObK9Cw/exec";
 
         const STORAGE_KEYS = {
             CARDS: 'kad_petak_cards_v1',
             OFFICERS: 'kad_petak_officers_v1',
+            OFFICER_AGENCIES: 'kad_petak_officer_agencies_v1',
             AGENCIES: 'kad_petak_agencies_v1',
             SCRIPT_URL: 'kad_petak_script_url_v1'
         };
@@ -741,6 +834,7 @@
         let state = {
             cards: [],
             officers: [],
+            officerAgencies: {},
             agencies: [],
             isAdminUnlocked: false, // Dikunci secara lalai
             activeTab: 'dashboard',
@@ -750,7 +844,6 @@
 
         let currentCardId = null;
         let confirmCallback = null;
-        let headerSyncTimer = null;
 
         /* =====================================================================
            2. PEMULAAN, PENYIMPANAN LOCALSTORAGE & CLOUD SYNC (GOOGLE SHEETS)
@@ -826,7 +919,6 @@
                 const data = await response.json();
 
                 if (data.status === 'success') {
-                    // Kemas kini senarai kad jika terdapat rekod di Google Sheets
                     if (Array.isArray(data.cards)) {
                         state.cards = data.cards;
                         if (state.cards.length > 0 && !state.cards.some(c => c.id === currentCardId)) {
@@ -872,7 +964,6 @@
 
             updateSyncStatusUI('syncing', 'Menghantar perubahan ke Google Sheets...');
             try {
-                // Gunakan text/plain supaya tiada sekatan CORS preflight di Google Sites
                 const response = await fetch(url, {
                     method: 'POST',
                     redirect: 'follow',
@@ -889,14 +980,6 @@
                 console.error('Ralat pushToCloud:', err);
                 updateSyncStatusUI('error', 'Gagal menghantar data ke Google Sheets.');
             }
-        }
-
-        function debouncedPushCard(card) {
-            if (!getScriptUrl() || !card) return;
-            clearTimeout(headerSyncTimer);
-            headerSyncTimer = setTimeout(() => {
-                pushToCloud('upsertCard', card);
-            }, 800);
         }
 
         function saveCloudScriptUrl(event) {
@@ -930,11 +1013,15 @@
             try {
                 const savedCards = localStorage.getItem(STORAGE_KEYS.CARDS);
                 const savedOfficers = localStorage.getItem(STORAGE_KEYS.OFFICERS);
+                const savedOfficerAgencies = localStorage.getItem(STORAGE_KEYS.OFFICER_AGENCIES);
                 const savedAgencies = localStorage.getItem(STORAGE_KEYS.AGENCIES);
 
                 state.cards = savedCards ? JSON.parse(savedCards) : JSON.parse(JSON.stringify(DEFAULT_CARDS));
                 state.officers = savedOfficers ? JSON.parse(savedOfficers) : [...DEFAULT_OFFICERS];
                 state.agencies = savedAgencies ? JSON.parse(savedAgencies) : [...DEFAULT_AGENCIES];
+                state.officerAgencies = savedOfficerAgencies ? JSON.parse(savedOfficerAgencies) : {
+                    'ANWAR BIN HERMAN': DEFAULT_AGENCIES[0]
+                };
 
                 if (state.cards.length > 0) {
                     currentCardId = state.cards[0].id;
@@ -944,6 +1031,7 @@
                 state.cards = JSON.parse(JSON.stringify(DEFAULT_CARDS));
                 state.officers = [...DEFAULT_OFFICERS];
                 state.agencies = [...DEFAULT_AGENCIES];
+                state.officerAgencies = { 'ANWAR BIN HERMAN': DEFAULT_AGENCIES[0] };
                 currentCardId = state.cards[0].id;
             }
 
@@ -954,7 +1042,6 @@
             renderAdminView();
             updateSyncStatusUI('idle');
 
-            // Jika Web App URL telah ditetapkan, terus muat turun rekod terkini daripada Google Sheets
             if (getScriptUrl()) {
                 syncFromCloud(false);
             }
@@ -965,6 +1052,7 @@
             try {
                 localStorage.setItem(STORAGE_KEYS.CARDS, JSON.stringify(state.cards));
                 localStorage.setItem(STORAGE_KEYS.OFFICERS, JSON.stringify(state.officers));
+                localStorage.setItem(STORAGE_KEYS.OFFICER_AGENCIES, JSON.stringify(state.officerAgencies));
                 localStorage.setItem(STORAGE_KEYS.AGENCIES, JSON.stringify(state.agencies));
             } catch (err) {
                 console.error('Ralat menyimpan data ke localStorage:', err);
@@ -1006,7 +1094,6 @@
                 renderAdminView();
             }
 
-            // Tutup sidebar secara automatik pada paparan mudah alih
             if (window.innerWidth < 1024) {
                 const sidebar = document.getElementById('sidebar');
                 const overlay = document.getElementById('mobile-overlay');
@@ -1127,7 +1214,7 @@
         }
 
         /* =====================================================================
-           5. PENGIRAAN & PAPARAN DASHBOARD
+           5. PENGIRAAN & PAPARAN DASHBOARD (MENGIKUT AGENSI / PROGRAM)
            ===================================================================== */
         function getCardSummary(card) {
             let totalTerimaan = 0;
@@ -1152,25 +1239,7 @@
         }
 
         function renderDashboard() {
-            // Kira KPI Keseluruhan
-            let allTerimaan = 0;
-            let allKeluaran = 0;
-            let allRM = 0;
-
-            state.cards.forEach(c => {
-                const s = getCardSummary(c);
-                allTerimaan += s.totalTerimaan;
-                allKeluaran += s.totalKeluaran;
-                allRM += s.totalRM;
-            });
-
-            document.getElementById('kpi-total-cards').textContent = state.cards.length;
-            document.getElementById('kpi-total-terimaan').textContent = allTerimaan.toLocaleString('en-MY');
-            document.getElementById('kpi-total-keluaran').textContent = allKeluaran.toLocaleString('en-MY');
-            document.getElementById('kpi-total-baki').textContent = (allTerimaan - allKeluaran).toLocaleString('en-MY');
-            document.getElementById('kpi-total-rm').textContent = `RM ${formatCurrency(allRM)}`;
-
-            // Tapisan carian & agensi
+            // Tapisan carian & agensi terlebih dahulu supaya KPI berubah mengikut agensi/program
             const query = (document.getElementById('dashboard-search').value || '').toLowerCase().trim();
             const filterAgensi = document.getElementById('dashboard-filter-agensi').value;
 
@@ -1182,6 +1251,32 @@
                 const matchAgensi = !filterAgensi || c.agensi === filterAgensi;
                 return matchQuery && matchAgensi;
             });
+
+            // Kemas kini sub-tajuk skop paparan
+            const scopeSubtitle = document.getElementById('dashboard-scope-subtitle');
+            if (scopeSubtitle) {
+                scopeSubtitle.textContent = filterAgensi
+                    ? `Paparan data khusus bagi Agensi / Program: ${filterAgensi}`
+                    : 'Ringkasan inventori, perolehan stok PCG mengikut Agensi / Program (Semua Agensi).';
+            }
+
+            // Kira KPI mengikut senarai Kad Petak yang ditapis (Agensi / Program)
+            let allTerimaan = 0;
+            let allKeluaran = 0;
+            let allRM = 0;
+
+            filtered.forEach(c => {
+                const s = getCardSummary(c);
+                allTerimaan += s.totalTerimaan;
+                allKeluaran += s.totalKeluaran;
+                allRM += s.totalRM;
+            });
+
+            document.getElementById('kpi-total-cards').textContent = filtered.length;
+            document.getElementById('kpi-total-terimaan').textContent = allTerimaan.toLocaleString('en-MY');
+            document.getElementById('kpi-total-keluaran').textContent = allKeluaran.toLocaleString('en-MY');
+            document.getElementById('kpi-total-baki').textContent = (allTerimaan - allKeluaran).toLocaleString('en-MY');
+            document.getElementById('kpi-total-rm').textContent = `RM ${formatCurrency(allRM)}`;
 
             document.getElementById('dashboard-count-badge').textContent = `${filtered.length} rekod`;
 
@@ -1275,6 +1370,92 @@
             }
         }
 
+        function openCardInfoModal(mode = 'create') {
+            populateAgencyFiltersAndDropdowns();
+            const modal = document.getElementById('card-info-modal');
+            const titleEl = document.getElementById('card-info-modal-title');
+            const submitBtn = document.getElementById('card-info-submit-btn');
+            document.getElementById('card-info-mode').value = mode;
+
+            if (mode === 'edit') {
+                const card = getCurrentCard();
+                if (!card) return;
+                titleEl.textContent = 'Edit Maklumat Utama Kad Petak';
+                submitBtn.innerHTML = `<i data-lucide="save" class="w-4 h-4"></i> Kemas Kini Maklumat`;
+                document.getElementById('card-ref-no').value = card.refNo || '';
+                document.getElementById('card-agensi').value = card.agensi || '';
+                document.getElementById('card-perihal').value = card.perihalStok || '';
+            } else {
+                titleEl.textContent = 'Cipta Kad Petak Baharu';
+                submitBtn.innerHTML = `<i data-lucide="plus-circle" class="w-4 h-4"></i> Cipta Kad Petak`;
+                document.getElementById('card-ref-no').value = generateNextRefNo();
+                document.getElementById('card-agensi').value = state.agencies[0] || '';
+                document.getElementById('card-perihal').value = '';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeCardInfoModal() {
+            const modal = document.getElementById('card-info-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveCardInfoModal(event) {
+            event.preventDefault();
+            const mode = document.getElementById('card-info-mode').value;
+            const refNo = document.getElementById('card-ref-no').value.trim();
+            const agensi = document.getElementById('card-agensi').value;
+            const perihalStok = document.getElementById('card-perihal').value.trim();
+
+            if (mode === 'edit') {
+                const card = getCurrentCard();
+                if (!card) return;
+                card.refNo = refNo;
+                card.agensi = agensi;
+                card.perihalStok = perihalStok;
+                saveAllData();
+                pushToCloud('upsertCard', card);
+                closeCardInfoModal();
+                renderEditor();
+                renderDashboard();
+                showToast('Maklumat utama Kad Petak berjaya dikemas kini.', 'success');
+            } else {
+                const newId = 'card_' + Date.now();
+                const newCard = {
+                    id: newId,
+                    refNo: refNo || generateNextRefNo(),
+                    agensi: agensi || (state.agencies[0] || ''),
+                    perihalStok: perihalStok,
+                    rows: []
+                };
+                state.cards.unshift(newCard);
+                currentCardId = newId;
+                saveAllData();
+                pushToCloud('upsertCard', newCard);
+                populateAgencyFiltersAndDropdowns();
+                closeCardInfoModal();
+                switchTab('editor');
+                showToast(`Kad Petak baharu ${newCard.refNo} berjaya dicipta.`, 'success');
+            }
+        }
+
+        function getCardYear(card) {
+            if (!card) return String(new Date().getFullYear());
+            const refMatch = String(card.refNo || '').match(/(20\d{2})/);
+            if (refMatch) return refMatch[1];
+            if (Array.isArray(card.rows)) {
+                for (const r of card.rows) {
+                    const dMatch = String(r.tarikh || '').match(/^(\d{4})-/);
+                    if (dMatch) return dMatch[1];
+                }
+            }
+            return String(new Date().getFullYear());
+        }
+
         function openCardInEditor(cardId) {
             currentCardId = cardId;
             switchTab('editor');
@@ -1312,23 +1493,36 @@
         function populateAgencyFiltersAndDropdowns() {
             // Dropdown tapisan Dashboard
             const filterSel = document.getElementById('dashboard-filter-agensi');
-            const prevFilter = filterSel.value;
-            filterSel.innerHTML = `<option value="">Semua Agensi / Program</option>` +
-                state.agencies.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
-            if (state.agencies.includes(prevFilter)) filterSel.value = prevFilter;
-
-            // Dropdown Agensi di Editor
-            const cardAgensiSel = document.getElementById('card-agensi');
-            const card = getCurrentCard();
-            const currentVal = card ? card.agensi : '';
-            let agencyOptions = [...state.agencies];
-            if (currentVal && !agencyOptions.includes(currentVal)) {
-                agencyOptions.unshift(currentVal);
+            if (filterSel) {
+                const prevFilter = filterSel.value;
+                filterSel.innerHTML = `<option value="">Semua Agensi / Program</option>` +
+                    state.agencies.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
+                if (state.agencies.includes(prevFilter)) filterSel.value = prevFilter;
             }
-            cardAgensiSel.innerHTML = agencyOptions.length > 0
-                ? agencyOptions.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('')
-                : `<option value="">(Sila cipta Agensi di Panel Admin)</option>`;
-            if (currentVal) cardAgensiSel.value = currentVal;
+
+            // Dropdown Agensi di Modal Kad Petak
+            const cardAgensiSel = document.getElementById('card-agensi');
+            if (cardAgensiSel) {
+                const card = getCurrentCard();
+                const currentVal = card ? card.agensi : '';
+                let agencyOptions = [...state.agencies];
+                if (currentVal && !agencyOptions.includes(currentVal)) {
+                    agencyOptions.unshift(currentVal);
+                }
+                cardAgensiSel.innerHTML = agencyOptions.length > 0
+                    ? agencyOptions.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('')
+                    : `<option value="">(Sila cipta Agensi di Panel Admin)</option>`;
+                if (currentVal) cardAgensiSel.value = currentVal;
+            }
+
+            // Dropdown Agensi untuk pendaftaran Pegawai di Panel Admin
+            const newOffAgensiSel = document.getElementById('new-officer-agency-select');
+            if (newOffAgensiSel) {
+                const prev = newOffAgensiSel.value;
+                newOffAgensiSel.innerHTML = `<option value="">-- Pilih Agensi / Program bagi Pegawai ini --</option>` +
+                    state.agencies.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
+                if (state.agencies.includes(prev)) newOffAgensiSel.value = prev;
+            }
         }
 
         function populateOfficerDropdown(selectedValue = '') {
@@ -1344,20 +1538,42 @@
         }
 
         function renderEditor() {
-            // Kemas kini pilihan kad sedia ada
+            // Kemas kini pilihan kad sedia ada — dikategorikan mengikut Tahun & Agensi/Program
             const selector = document.getElementById('editor-card-selector');
-            selector.innerHTML = state.cards.map(c =>
-                `<option value="${c.id}" ${c.id === currentCardId ? 'selected' : ''}>${escapeHtml(c.refNo)} — ${escapeHtml(c.perihalStok || 'Tanpa Nama')}</option>`
-            ).join('');
+            const grouped = {};
+            state.cards.forEach(c => {
+                const year = getCardYear(c);
+                const agensi = (c.agensi || 'Tiada Agensi / Program').trim();
+                const groupKey = `${year}|||${agensi}`;
+                if (!grouped[groupKey]) {
+                    grouped[groupKey] = { year, agensi, items: [] };
+                }
+                grouped[groupKey].items.push(c);
+            });
+
+            const sortedGroups = Object.values(grouped).sort((a, b) => {
+                if (b.year !== a.year) return b.year.localeCompare(a.year);
+                return a.agensi.localeCompare(b.agensi);
+            });
+
+            selector.innerHTML = sortedGroups.map(g => {
+                const opts = g.items.map(c =>
+                    `<option value="${c.id}" ${c.id === currentCardId ? 'selected' : ''}>${escapeHtml(c.refNo)} — ${escapeHtml(c.perihalStok || 'Tanpa Nama')}</option>`
+                ).join('');
+                return `<optgroup label="Tahun ${escapeHtml(g.year)} | ${escapeHtml(g.agensi)}">${opts}</optgroup>`;
+            }).join('');
 
             const card = getCurrentCard();
             if (!card) return;
 
             populateAgencyFiltersAndDropdowns();
 
-            document.getElementById('card-ref-no').value = card.refNo || '';
-            document.getElementById('card-agensi').value = card.agensi || '';
-            document.getElementById('card-perihal').value = card.perihalStok || '';
+            const refDisplay = document.getElementById('display-card-ref-no');
+            const agensiDisplay = document.getElementById('display-card-agensi');
+            const perihalDisplay = document.getElementById('display-card-perihal');
+            if (refDisplay) refDisplay.textContent = card.refNo || '-';
+            if (agensiDisplay) agensiDisplay.textContent = card.agensi || '-';
+            if (perihalDisplay) perihalDisplay.textContent = card.perihalStok || '(Tiada Perihal)';
 
             const tbody = document.getElementById('editor-rows-body');
             const tfoot = document.getElementById('editor-rows-foot');
@@ -1440,25 +1656,8 @@
             lucide.createIcons();
         }
 
-        function updateCurrentCardHeader() {
-            const card = getCurrentCard();
-            if (!card) return;
-            card.refNo = document.getElementById('card-ref-no').value.trim();
-            card.agensi = document.getElementById('card-agensi').value;
-            card.perihalStok = document.getElementById('card-perihal').value;
-            saveAllData();
-            debouncedPushCard(card);
-
-            // Kemas kini teks pada selector dropdown tanpa render penuh
-            const selector = document.getElementById('editor-card-selector');
-            const opt = selector.querySelector(`option[value="${card.id}"]`);
-            if (opt) {
-                opt.textContent = `${card.refNo || 'Tanpa No.'} — ${card.perihalStok || 'Tanpa Nama'}`;
-            }
-        }
-
         /* =====================================================================
-           7. MODAL TAMBAH / EDIT BARIS TRANSAKSI
+           7. MODAL TAMBAH / EDIT / PADAM BARIS TRANSAKSI
            ===================================================================== */
         function openRowModal(index = -1) {
             const card = getCurrentCard();
@@ -1545,6 +1744,67 @@
         function confirmDeleteRow(idx) {
             const card = getCurrentCard();
             if (!card) return;
+
+            // Jika Admin sudah log masuk, terus benarkan pengesahan padam
+            if (state.isAdminUnlocked) {
+                executeDeleteRowWithConfirm(idx);
+                return;
+            }
+
+            // Jika bukan Admin, buka modal pengesahan Admin / Pegawai Agensi
+            document.getElementById('pending-delete-row-idx').value = idx;
+            document.getElementById('auth-target-agensi').textContent = card.agensi || '(Tiada Agensi)';
+            document.getElementById('delete-auth-input').value = '';
+            document.getElementById('delete-auth-error').classList.add('hidden');
+            const modal = document.getElementById('delete-row-auth-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('delete-auth-input').focus(), 50);
+            lucide.createIcons();
+        }
+
+        function closeDeleteRowAuthModal() {
+            const modal = document.getElementById('delete-row-auth-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function verifyAndDeleteRow(event) {
+            event.preventDefault();
+            const idx = parseInt(document.getElementById('pending-delete-row-idx').value, 10);
+            const rawVal = document.getElementById('delete-auth-input').value.trim();
+            const upperVal = rawVal.toUpperCase();
+            const errorBox = document.getElementById('delete-auth-error');
+            const errorMsg = document.getElementById('delete-auth-error-msg');
+            const card = getCurrentCard();
+
+            if (!card || isNaN(idx) || idx < 0) {
+                closeDeleteRowAuthModal();
+                return;
+            }
+
+            // 1. Semak kata laluan Admin
+            const isAdminPass = (rawVal === 'admin123');
+
+            // 2. Semak Nama Pegawai yang berdaftar di bawah Agensi/Program kad ini
+            const officerExists = state.officers.includes(upperVal);
+            const officerAgency = state.officerAgencies[upperVal] || '';
+            const isMatchingAgencyOfficer = officerExists && officerAgency && (officerAgency === card.agensi);
+
+            if (isAdminPass || isMatchingAgencyOfficer) {
+                closeDeleteRowAuthModal();
+                executeDeleteRowWithConfirm(idx);
+            } else {
+                errorMsg.textContent = officerExists
+                    ? `Akses ditolak. Pegawai "${upperVal}" tidak berdaftar di bawah agensi/program kad ini.`
+                    : 'Akses ditolak. Hanya Admin atau Nama Pegawai bagi agensi/program ini dibenarkan memadam baris.';
+                errorBox.classList.remove('hidden');
+            }
+        }
+
+        function executeDeleteRowWithConfirm(idx) {
+            const card = getCurrentCard();
+            if (!card) return;
             openConfirmModal(
                 'Padam Baris Transaksi',
                 `Adakah anda pasti ingin memadam baris Bil. ${idx + 1}? Nombor Bil. bagi baris seterusnya akan disusun semula secara automatik.`,
@@ -1563,7 +1823,6 @@
            ===================================================================== */
         function parseExcelDateToISO(val) {
             if (!val) return '';
-            // Jika nombor siri tarikh Excel
             if (typeof val === 'number') {
                 const utcDays = Math.floor(val - 25569);
                 const dateObj = new Date(utcDays * 86400 * 1000);
@@ -1572,12 +1831,10 @@
                 }
             }
             const str = String(val).trim();
-            // Format DD/MM/YYYY atau D/M/YYYY
             const dmy = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
             if (dmy) {
                 return `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}`;
             }
-            // Format YYYY-MM-DD
             const ymd = str.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
             if (ymd) {
                 return `${ymd[1]}-${ymd[2].padStart(2, '0')}-${ymd[3].padStart(2, '0')}`;
@@ -1603,7 +1860,6 @@
                         return;
                     }
 
-                    // Kesan metadata header jika mengikut format Lampiran A
                     let detectedRef = generateNextRefNo();
                     let detectedAgensi = state.agencies[0] || '';
                     let detectedPerihal = '';
@@ -1612,13 +1868,12 @@
                     for (let i = 0; i < Math.min(rows.length, 15); i++) {
                         const rowStr = rows[i].map(c => String(c).toUpperCase().trim());
                         if (rowStr[0].includes('KAD PETAK') && rows[i][2]) {
-                            // Kekalkan format TPI/2026/xxx jika pengguna mahu atau guna rujukan asal
                             detectedRef = String(rows[i][2]).trim();
                         }
                         if (rowStr[0].includes('AGENSI') && rows[i][2]) {
                             const rawAgensi = String(rows[i][2]).replace(/^:\s*/, '').trim();
                             if (rawAgensi) {
-                                detectedAgensi = rawAgensi.toLowerCase().startsWith('program') ? rawAgensi : `Program ${rawAgensi}`;
+                                detectedAgensi = rawAgensi;
                                 if (!state.agencies.includes(detectedAgensi)) {
                                     state.agencies.push(detectedAgensi);
                                 }
@@ -1629,7 +1884,6 @@
                         }
                         if (rowStr[0].includes('BIL') || rowStr[1].includes('TARIKH')) {
                             dataStartRow = i + 1;
-                            // Langkau baris sub-header jika baris seterusnya mengandungi "KUANTITI"
                             if (rows[i + 1] && rows[i + 1].some(c => String(c).toUpperCase().includes('KUANTITI'))) {
                                 dataStartRow = i + 2;
                             }
@@ -1640,7 +1894,6 @@
                     const importedRows = [];
                     for (let i = dataStartRow; i < rows.length; i++) {
                         const r = rows[i];
-                        // Langkau baris kosong atau baris jumlah
                         const firstCell = String(r[0] || '').toUpperCase();
                         if (firstCell.includes('JUMLAH')) continue;
 
@@ -1652,7 +1905,6 @@
                         const noPesanan = String(r[2] || '').trim();
                         const tarikh = parseExcelDateToISO(r[1]);
 
-                        // Pastikan baris mempunyai sekurang-kurangnya satu data bermakna
                         if (qty > 0 || seunit > 0 || noPesanan || pegawai || catatan) {
                             if (pegawai && !state.officers.includes(pegawai)) {
                                 state.officers.push(pegawai);
@@ -1696,7 +1948,7 @@
                     console.error('Ralat membaca Excel:', err);
                     showToast('Gagal memproses fail Excel. Pastikan format fail betul.', 'error');
                 } finally {
-                    event.target.value = ''; // Reset input fail
+                    event.target.value = '';
                 }
             };
             reader.readAsArrayBuffer(file);
@@ -1739,7 +1991,7 @@
 
                 const ws = XLSX.utils.aoa_to_sheet(wsData);
                 ws['!merges'] = [
-                    { s: { r: 6, c: 4 }, e: { r: 6, c: 6 } } // Merge TERIMAAN
+                    { s: { r: 6, c: 4 }, e: { r: 6, c: 6 } }
                 ];
                 const wb = XLSX.utils.book_new();
                 XLSX.utils.book_append_sheet(wb, ws, 'KAD PETAK');
@@ -1765,7 +2017,6 @@
 
             try {
                 const { jsPDF } = window.jspdf;
-                // A4 Landscape (297mm x 210mm)
                 const doc = new jsPDF({
                     orientation: 'landscape',
                     unit: 'mm',
@@ -1774,12 +2025,10 @@
 
                 const pageWidth = doc.internal.pageSize.getWidth();
 
-                // Penjuru kanan atas: LAMPIRAN A
                 doc.setFont('helvetica', 'bold');
                 doc.setFontSize(11);
                 doc.text('LAMPIRAN A', pageWidth - 14, 15, { align: 'right' });
 
-                // Baris Maklumat Header
                 doc.setFontSize(11);
                 doc.text('KAD PETAK', 14, 15);
                 doc.text(`:  ${card.refNo || '-'}`, 52, 15);
@@ -1794,7 +2043,6 @@
                 doc.setFont('helvetica', 'normal');
                 doc.text(`:  ${(card.perihalStok || '-').toUpperCase()}`, 52, 29);
 
-                // Sediakan baris jadual & kira jumlah keseluruhan
                 let sumTerima = 0;
                 let sumJumlah = 0;
                 let sumKeluar = 0;
@@ -1827,7 +2075,6 @@
                     ];
                 });
 
-                // Baris Jumlah Keseluruhan (Footer)
                 const footRow = [[
                     { content: 'JUMLAH KESELURUHAN', colSpan: 4, styles: { halign: 'right', fontStyle: 'bold', fillColor: [241, 245, 249] } },
                     { content: String(sumTerima), styles: { halign: 'right', fontStyle: 'bold', fillColor: [241, 245, 249] } },
@@ -1838,7 +2085,6 @@
                     { content: '', colSpan: 2, styles: { fillColor: [241, 245, 249] } }
                 ]];
 
-                // Jadual 2-Lapisan Header (Merged Cells)
                 doc.autoTable({
                     startY: 35,
                     theme: 'grid',
@@ -1893,7 +2139,6 @@
                     },
                     margin: { left: 14, right: 14, bottom: 16 },
                     didDrawPage: function(data) {
-                        // Nota kaki nombor halaman
                         doc.setFontSize(8);
                         doc.setTextColor(100);
                         const pageCount = doc.internal.getNumberOfPages();
@@ -1987,25 +2232,40 @@
         }
 
         function renderAdminLists() {
+            populateAgencyFiltersAndDropdowns();
+
             // 1. Senarai Pegawai
             const offList = document.getElementById('admin-officers-list');
             if (state.officers.length === 0) {
                 offList.innerHTML = `<li class="p-4 text-center text-xs text-slate-400">Tiada nama pegawai didaftarkan.</li>`;
             } else {
                 offList.innerHTML = state.officers.map((name, idx) => {
+                    const assignedAgensi = state.officerAgencies[name] || '';
                     if (state.editingOfficerIndex === idx) {
+                        const agOpts = `<option value="">-- Tiada Agensi Ditetapkan --</option>` +
+                            state.agencies.map(a => `<option value="${escapeHtml(a)}" ${a === assignedAgensi ? 'selected' : ''}>${escapeHtml(a)}</option>`).join('');
                         return `
-                            <li class="p-3 bg-blue-50/60 flex items-center gap-2">
-                                <input type="text" id="edit-officer-val-${idx}" value="${escapeHtml(name)}" class="flex-1 px-3 py-1.5 bg-white border border-blue-300 rounded-lg text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-500">
-                                <button onclick="saveEditOfficer(${idx})" class="p-1.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700" title="Simpan"><i data-lucide="check" class="w-4 h-4"></i></button>
-                                <button onclick="cancelEditOfficer()" class="p-1.5 bg-slate-200 text-slate-700 rounded-lg hover:bg-slate-300" title="Batal"><i data-lucide="x" class="w-4 h-4"></i></button>
+                            <li class="p-3 bg-blue-50/60 space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <input type="text" id="edit-officer-val-${idx}" value="${escapeHtml(name)}" class="flex-1 px-3 py-1.5 bg-white border border-blue-300 rounded-lg text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <button onclick="saveEditOfficer(${idx})" class="p-1.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700" title="Simpan"><i data-lucide="check" class="w-4 h-4"></i></button>
+                                    <button onclick="cancelEditOfficer()" class="p-1.5 bg-slate-200 text-slate-700 rounded-lg hover:bg-slate-300" title="Batal"><i data-lucide="x" class="w-4 h-4"></i></button>
+                                </div>
+                                <select id="edit-officer-agensi-${idx}" class="w-full px-3 py-1.5 bg-white border border-blue-200 rounded-lg text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    ${agOpts}
+                                </select>
                             </li>
                         `;
                     }
                     return `
-                        <li class="px-4 py-3 flex items-center justify-between hover:bg-slate-50 transition">
-                            <span class="text-sm font-medium text-slate-800">${escapeHtml(name)}</span>
-                            <div class="flex items-center gap-1">
+                        <li class="px-4 py-3 flex items-center justify-between gap-2 hover:bg-slate-50 transition">
+                            <div class="min-w-0">
+                                <div class="text-sm font-medium text-slate-800">${escapeHtml(name)}</div>
+                                <div class="text-[11px] ${assignedAgensi ? 'text-blue-600 font-medium' : 'text-slate-400'} truncate">
+                                    ${assignedAgensi ? escapeHtml(assignedAgensi) : 'Tiada agensi ditetapkan'}
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
                                 <button onclick="startEditOfficer(${idx})" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg transition" title="Edit"><i data-lucide="pencil" class="w-4 h-4"></i></button>
                                 <button onclick="deleteOfficer(${idx})" class="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition" title="Padam"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                             </div>
@@ -2048,13 +2308,18 @@
         function addOfficer(event) {
             event.preventDefault();
             const input = document.getElementById('new-officer-input');
+            const agensiSel = document.getElementById('new-officer-agency-select');
             const name = input.value.trim().toUpperCase();
+            const agensi = agensiSel ? agensiSel.value : '';
             if (!name) return;
             if (state.officers.includes(name)) {
                 showToast('Nama pegawai ini sudah wujud.', 'error');
                 return;
             }
             state.officers.push(name);
+            if (agensi) {
+                state.officerAgencies[name] = agensi;
+            }
             input.value = '';
             saveAllData();
             pushToCloud('saveMeta', { officers: state.officers, agencies: state.agencies });
@@ -2071,9 +2336,20 @@
             renderAdminLists();
         }
         function saveEditOfficer(idx) {
+            const oldName = state.officers[idx];
             const val = document.getElementById(`edit-officer-val-${idx}`).value.trim().toUpperCase();
+            const agSel = document.getElementById(`edit-officer-agensi-${idx}`);
+            const newAgensi = agSel ? agSel.value : '';
             if (!val) return;
             state.officers[idx] = val;
+            if (oldName !== val) {
+                delete state.officerAgencies[oldName];
+            }
+            if (newAgensi) {
+                state.officerAgencies[val] = newAgensi;
+            } else {
+                delete state.officerAgencies[val];
+            }
             state.editingOfficerIndex = -1;
             saveAllData();
             pushToCloud('saveMeta', { officers: state.officers, agencies: state.agencies });
@@ -2084,6 +2360,7 @@
             const name = state.officers[idx];
             openConfirmModal('Padam Nama Pegawai', `Padam "${name}" daripada senarai pilihan dropdown?`, () => {
                 state.officers.splice(idx, 1);
+                delete state.officerAgencies[name];
                 saveAllData();
                 pushToCloud('saveMeta', { officers: state.officers, agencies: state.agencies });
                 renderAdminLists();
@@ -2091,16 +2368,12 @@
             });
         }
 
-        // CRUD Agensi / Program
+        // CRUD Agensi / Program (Tiada awalan "Program" secara automatik)
         function addAgency(event) {
             event.preventDefault();
             const input = document.getElementById('new-agency-input');
             let name = input.value.trim();
             if (!name) return;
-            // Pastikan format Program xxx
-            if (!name.toLowerCase().startsWith('program ')) {
-                name = `Program ${name}`;
-            }
             if (state.agencies.includes(name)) {
                 showToast('Nama agensi / program ini sudah wujud.', 'error');
                 return;
@@ -2125,9 +2398,6 @@
         function saveEditAgency(idx) {
             let val = document.getElementById(`edit-agency-val-${idx}`).value.trim();
             if (!val) return;
-            if (!val.toLowerCase().startsWith('program ')) {
-                val = `Program ${val}`;
-            }
             state.agencies[idx] = val;
             state.editingAgencyIndex = -1;
             saveAllData();
